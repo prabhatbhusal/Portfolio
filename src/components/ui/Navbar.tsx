@@ -1,58 +1,88 @@
 "use client";
-import Link from "@/components/StaticLink";
+import { useEffect, useState, useRef } from "react";
 import { usePathname } from "next/navigation";
-import { useRef, useState } from "react";
-import { Download, Menu, X } from "lucide-react";
+import { ArrowUpRight, Download, Menu, X } from "lucide-react";
+import Link from "@/components/StaticLink";
 import ThemeToggle from "./ThemeToggle";
 import { resume } from "@/lib/profile";
+
 const links = [
-  ["Home", "/"],
-  ["Projects", "/work"],
+  ["Work", "/work"],
   ["Games", "/games"],
   ["About", "/about"],
-  ["Blog", "/blog"],
-  ["Contact", "/contact"],
+  ["Writing", "/blog"],
 ];
 export default function Navbar() {
   const path = usePathname();
-  const [open, set] = useState(false);
   const trigger = useRef<HTMLButtonElement>(null);
+  const [open, setOpen] = useState(false);
+  const [compact, setCompact] = useState(false);
+  useEffect(() => {
+    const check = () => setCompact(window.scrollY > 32);
+    check();
+    window.addEventListener("scroll", check, { passive: true });
+    const close = () => setOpen(false);
+    window.addEventListener("pageshow", close);
+    return () => {
+      window.removeEventListener("scroll", check);
+      window.removeEventListener("pageshow", close);
+    };
+  }, []);
+  const tools = (
+    <>
+      <a className="resume" href={resume} download>
+        <Download size={16} />
+        Resume
+      </a>
+      <Link
+        className="btn primary"
+        href="/contact"
+        aria-current={path === "/contact" ? "page" : undefined}
+      >
+        Contact <ArrowUpRight size={17} />
+      </Link>
+    </>
+  );
   return (
     <header
-      className="mast"
+      className={"mast" + (compact ? " compact" : "")}
       onKeyDown={(e) => {
         if (e.key === "Escape" && open) {
-          set(false);
+          setOpen(false);
           trigger.current?.focus();
         }
       }}
       onBlur={(e) => {
-        if (!e.currentTarget.contains(e.relatedTarget)) set(false);
+        if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false);
       }}
     >
       <div className="rail bar">
-        <Link
-          href="/"
-          aria-label="PB. Prabhat Bhusal home"
-          className="logo"
-          onClick={() => set(false)}
-        >
-          PB<span>.</span>
+        <Link href="/" className="identity" onClick={() => setOpen(false)}>
+          Prabhat Bhusal<span>.</span>
         </Link>
-        <button
-          className="menu"
-          aria-label={open ? "Close menu" : "Open menu"}
-          aria-expanded={open}
-          aria-controls="navigation"
-          ref={trigger}
-          onClick={() => set(!open)}
+        <div className="mobile">
+          <ThemeToggle className="theme" />
+          <button
+            ref={trigger}
+            aria-label={open ? "Close menu" : "Open menu"}
+            className="menu"
+            aria-expanded={open}
+            aria-controls="pages"
+            onClick={() => setOpen(!open)}
+          >
+            {open ? <X /> : <Menu />}
+          </button>
+        </div>
+        <nav
+          id="pages"
+          className={open ? "opened" : ""}
+          aria-label="Main"
+          onClick={() => setOpen(false)}
         >
-          {open ? <X /> : <Menu />}
-        </button>
-        <nav id="navigation" aria-label="Main" className={open ? "opened" : ""}>
-          {links.map(([name, url]) => (
+          {links.map(([label, url]) => (
             <Link
               key={url}
+              className="navlink"
               href={url}
               aria-current={
                 path === url
@@ -61,18 +91,15 @@ export default function Navbar() {
                     ? "location"
                     : undefined
               }
-              onClick={() => set(false)}
             >
-              {name}
+              {label}
             </Link>
           ))}
+          <div className="mobile">{tools}</div>
         </nav>
         <div className="controls">
           <ThemeToggle className="theme" />
-          <a className="btn darkbtn" href={resume} download>
-            <Download size={16} />
-            Download CV
-          </a>
+          {tools}
         </div>
       </div>
     </header>

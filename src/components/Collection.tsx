@@ -46,11 +46,18 @@ export function Head({
     </div>
   );
 }
-export function Shot({ image }: { image: GameShot }) {
+export function Shot({
+  image,
+  eager = false,
+}: {
+  image: GameShot;
+  eager?: boolean;
+}) {
   return (
     <figure>
       <Image
         src={image.src}
+        loading={eager ? "eager" : "lazy"}
         width={image.width}
         height={image.height}
         alt={image.alt}
@@ -84,30 +91,48 @@ export function Links({
     </div>
   );
 }
-export function Projects({ items }: { items: WorkProject[] }) {
+export function Projects({
+  items,
+  showcase = false,
+}: {
+  items: WorkProject[];
+  showcase?: boolean;
+}) {
   return (
-    <div className="grid2">
-      {items.map((p) => (
+    <div className={showcase ? "grid2 portfolio showcase" : "grid2 portfolio"}>
+      {items.map((p, index) => (
         <article key={p.slug}>
-          <Link href={"/work/" + p.slug} className="card">
-            {p.cover && <Shot image={p.cover} />}
+          {p.cover && (
+            <Link
+              href={"/work/" + p.slug}
+              className="card"
+              aria-label={p.title}
+              tabIndex={-1}
+            >
+              <Shot image={p.cover} />
+            </Link>
+          )}
+          <div className="copy">
             <div className="meta">
               {p.sector} · {p.status}
             </div>
             <h3>
-              {p.title} <ArrowUpRight size={21} />
+              <Link href={"/work/" + p.slug}>
+                {p.title} <ArrowUpRight size={21} />
+              </Link>
             </h3>
-          </Link>
-          <p>{p.description}</p>
-          <small>{p.skills.slice(0, 4).join(" · ")}</small>
-          <Links
-            context={p.title}
-            items={{
-              "Case study": "/work/" + p.slug,
-              "Live site": p.live,
-              Source: p.github,
-            }}
-          />
+            <p>{p.description}</p>
+            {showcase && index === 0 && <p>{p.role}</p>}
+            <small>{p.skills.slice(0, 4).join(" · ")}</small>
+            <Links
+              context={p.title}
+              items={{
+                "Case study": "/work/" + p.slug,
+                [p.stack === "3D" ? "Sketchfab" : "Live site"]: p.live,
+                Source: p.github,
+              }}
+            />
+          </div>
         </article>
       ))}
     </div>

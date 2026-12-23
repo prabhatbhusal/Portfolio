@@ -3,6 +3,7 @@
 // no imports on purpose: `node --test` loads this file directly.
 
 export type Block =
+  | { type: "table"; headers: string[]; rows: string[][] }
   | { type: "h2" | "h3" | "p" | "quote" | "code"; text: string }
   | { type: "list"; ordered?: boolean; items: string[] }
   | {
@@ -125,7 +126,13 @@ export const plainText = (source: string) =>
 export const readingTime = (post: Pick<BlogPost, "blocks">) => {
   const words = post.blocks
     .map((b) =>
-      b.type === "list" ? b.items.join(" ") : b.type === "img" ? "" : b.text,
+      b.type === "table"
+        ? b.rows.flat().join(" ")
+        : b.type === "list"
+          ? b.items.join(" ")
+          : b.type === "img"
+            ? ""
+            : b.text,
     )
     .join(" ")
     .split(/\s+/)
@@ -216,6 +223,20 @@ const block = (value: unknown, at: number): Block => {
     };
   }
 
+  if (raw.type === "table") {
+    function cells(values: unknown) {
+      if (!Array.isArray(values) || !values.length || values.length > 16)
+        return fail("Invalid table row");
+      return values.map((cell) => str(cell, field, 2000, false));
+    }
+    const headers = cells(raw.headers);
+    if (!Array.isArray(raw.rows) || raw.rows.length > 200)
+      return fail("Invalid table");
+    const rows = raw.rows.map(cells);
+    if (rows.some((r) => r.length !== headers.length))
+      return fail("Invalid table width");
+    return { type: "table", headers, rows };
+  }
   if (raw.type === "list") {
     if (
       !Array.isArray(raw.items) ||
@@ -330,6 +351,21 @@ export function markdownBlocks(source: string): Block[] {
         code.push(lines[i]);
       if (i === lines.length) fail("Unclosed code fence");
       out.push({ type: "code", text: code.join("\n") });
+    } else if (
+      line.startsWith("|") &&
+      /^\|(?:\s*:?-{3,}:?\s*\|)+$/.test(lines[i + 1]?.trim() ?? "")
+    ) {
+      flush();
+      const cells = (x: string) =>
+        x
+          .trim()
+          .replace(/^\||\|$/g, "")
+          .split("|")
+          .map((s) => s.trim());
+      const rows: string[][] = [];
+      i++;
+      while (lines[i + 1]?.trim().startsWith("|")) rows.push(cells(lines[++i]));
+      out.push({ type: "table", headers: cells(line), rows });
     } else if (img) {
       flush();
       out.push({ type: "img", alt: img[1], src: img[2], caption: img[3] });

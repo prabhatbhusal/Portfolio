@@ -7,7 +7,7 @@ import { createElement as h } from "react";
 import { ImageResponse } from "next/og.js";
 
 const NAME = "Prabhat Bhusal";
-const ROLE = "Full-Stack Developer & Game/VR Developer";
+const ROLE = "Full-Stack & Game Developer";
 const DOMAIN = "prabhatbhusal.com.np";
 const STACK = ["Next.js", "Django", "Unity", "Blender", "GIS", "LiDAR"];
 
@@ -31,7 +31,12 @@ const card = h(
   row(
     [
       h("div", {
-        style: { width: 14, height: 14, borderRadius: 999, background: "#c1f654" },
+        style: {
+          width: 14,
+          height: 14,
+          borderRadius: 999,
+          background: "#a1c9bd",
+        },
       }),
       h(
         "div",
@@ -45,15 +50,28 @@ const card = h(
     [
       h(
         "div",
-        { style: { fontSize: 88, fontWeight: 800, letterSpacing: -2, color: "#f2f0eb" } },
+        {
+          style: {
+            fontSize: 88,
+            fontWeight: 800,
+            letterSpacing: -2,
+            color: "#f2f0eb",
+          },
+        },
         NAME,
       ),
-      h("div", { style: { fontSize: 40, color: "#c1f654" } }, ROLE),
+      h("div", { style: { fontSize: 40, color: "#a1c9bd" } }, ROLE),
     ],
     { flexDirection: "column", gap: 24 },
   ),
   row(
-    [h("div", { style: { fontSize: 26, color: "#8f8d86" } }, STACK.join("  ·  "))],
+    [
+      h(
+        "div",
+        { style: { fontSize: 26, color: "#8f8d86" } },
+        STACK.join("  ·  "),
+      ),
+    ],
     {},
   ),
 );

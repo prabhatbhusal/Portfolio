@@ -30,6 +30,8 @@ export async function generateMetadata(props: Props) {
 }
 export default async function Detail(props: Props) {
   const p = await entry(props);
+  const entries = await getAllProjects();
+  const index = entries.findIndex((item) => item.slug === p.slug);
   return (
     <main className="rail detail">
       <JsonLd data={projectSchema(p)} />
@@ -55,14 +57,28 @@ export default async function Detail(props: Props) {
           ArtStation: p.artstation,
         }}
       />
-      {p.cover && <Shot image={p.cover} />}
+      {p.cover && <Shot image={p.cover} eager />}
       {p.embed && <Viewer url={p.embed} title={p.title} />}
+      {p.architecture && (
+        <figure className="architecture">
+          <figcaption>System overview</figcaption>
+          <ol>
+            {p.architecture.map((node) => (
+              <li key={node.title}>
+                <strong>{node.title}</strong>
+                <p>{node.detail}</p>
+              </li>
+            ))}
+          </ol>
+        </figure>
+      )}
       <div className="story">
         {[
           ["Objective", p.objective],
           ["My role", p.role],
           ["Technologies", p.skills.join(" · ")],
           ["Approach", p.approach],
+          ["Performance", p.performance],
           ["Technical challenge", p.challenge],
           ["Solution and trade-offs", p.solution],
           ["Results", p.result],
@@ -102,6 +118,20 @@ export default async function Detail(props: Props) {
             <track kind="captions" srcLang="en" src={p.captions} />
           )}
         </video>
+      )}
+      {entries.length > 1 && (
+        <nav className="neighbors" aria-label="More work">
+          {[-1, 1].map((offset) => {
+            const sibling =
+              entries[(index + offset + entries.length) % entries.length];
+            return (
+              <Link key={offset} href={"/work/" + sibling.slug}>
+                <small>{offset < 0 ? "Previous" : "Next"}</small>
+                {sibling.title}
+              </Link>
+            );
+          })}
+        </nav>
       )}
     </main>
   );

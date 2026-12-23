@@ -1,47 +1,11 @@
-import Link from "@/components/StaticLink";
-import Image from "next/image";
-import {
-  MapPin,
-  ArrowRight,
-  Download,
-  Mail,
-  CodeXml,
-  Gamepad2,
-  Box,
-  Map,
-} from "lucide-react";
-import { FaGithub, FaLinkedin, FaArtstation } from "react-icons/fa";
-import { SiSketchfab } from "react-icons/si";
+import { ArrowDown, ArrowUpRight, Download, MapPin } from "lucide-react";
+import { FaGithub, FaLinkedin } from "react-icons/fa";
 import { author } from "@/lib/seo/site";
-import { resume, experience, capabilities } from "@/lib/profile";
-export function Social() {
-  return (
-    <div className="social">
-      {[FaGithub, FaLinkedin, SiSketchfab, FaArtstation, Mail].map(
-        (Icon, i) => (
-          <a
-            key={i}
-            aria-label={
-              [
-                "GitHub",
-                "LinkedIn",
-                "Sketchfab",
-                "ArtStation",
-                "Email Prabhat",
-              ][i]
-            }
-            href={author.sameAs[i] ?? "mailto:" + author.email}
-          >
-            <Icon aria-hidden="true" size={21} />
-          </a>
-        ),
-      )}
-    </div>
-  );
-}
+import { resume, capabilities, experience, education } from "@/lib/profile";
+import Terrain from "./Terrain";
 export function CV() {
   return (
-    <a className="btn outlinebtn" href={resume} download>
+    <a href={resume} download className="btn outlinebtn">
       <Download size={17} />
       Download CV
     </a>
@@ -50,100 +14,107 @@ export function CV() {
 export function Portrait() {
   return (
     <div className="portrait">
-      <Image
-        src="/gallery/prabhat.webp"
-        width={460}
-        height={460}
-        loading="eager"
+      {/* Static export uses pre-generated sources instead of an image server. */}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        width="800"
+        height="1000"
         fetchPriority="high"
-        alt="Portrait of Prabhat Bhusal wearing a charcoal blazer"
+        loading="eager"
+        src="/gallery/prabhat-800.webp"
+        srcSet="/gallery/prabhat-400.webp 400w, /gallery/prabhat-800.webp 800w, /gallery/prabhat-1200.webp 1200w"
+        sizes="(max-width: 720px) 88vw, (max-width: 1200px) 34vw, 408px"
+        alt="Prabhat Bhusal wearing sunglasses and a black jacket in front of an arched doorway"
       />
     </div>
   );
 }
 export function Intro() {
   return (
-    <section className="hero rail">
+    <section className="rail hero">
       <div className="intro">
         <div className="location">
-          <MapPin size={16} />
+          <MapPin size={17} />
           {author.location}
         </div>
-        <h1>Prabhat Bhusal.</h1>
-        <p className="role">
-          <Link href="/work">Full-stack developer</Link>
-          <br />
-          <span>
-            <Link href="/games">&amp; game/VR developer.</Link>
-          </span>
-        </p>
-        <p className="summary">
-          I build web applications, immersive experiences and geospatial tools.
-          I hold a bachelor’s degree in Geomatics Engineering from Kathmandu
-          University.
-        </p>
-        <div className="actions">
-          <Link href="/work" className="btn primary">
-            View Projects <ArrowRight size={18} />
-          </Link>
-          <CV />
-        </div>
-        <Social />
+        <h1>
+          Prabhat Bhusal<span>.</span>
+        </h1>
+        <p className="role">Full-Stack &amp; Game Developer</p>
       </div>
       <Portrait />
+      <div className="pitch">
+        <p className="summary">
+          I build web applications, interactive 3D experiences and games. My
+          background in geomatics engineering shapes how I bring real places
+          into digital environments.
+        </p>
+        <div className="actions">
+          <a className="btn primary" href="#work">
+            View selected work <ArrowDown size={17} />
+          </a>
+          <CV />
+        </div>
+        <div className="social">
+          {[FaGithub, FaLinkedin].map((Icon, i) => (
+            <a href={author.sameAs[i]} key={i}>
+              <Icon size={19} />
+              {i ? "LinkedIn" : "GitHub"}
+              <ArrowUpRight size={14} />
+            </a>
+          ))}
+        </div>
+      </div>
     </section>
   );
 }
 export function Capabilities() {
   return (
-    <div className="grid2">
-      {capabilities.map(({ title, text, tools }, i) => {
-        const Icon = [CodeXml, Gamepad2, Box, Map][i];
-        return (
-          <div className="ability" key={title}>
-            <Icon />
-            <div>
-              <h3>{title}</h3>
-              <p>{text}</p>
-              <small>{tools}</small>
-            </div>
+    <div className="expertise">
+      <Terrain />
+      <div>
+        {capabilities.map((c) => (
+          <div className="ability" key={c.title}>
+            <h3>{c.title}</h3>
+            <p>{c.text}</p>
+            <small>{c.tools}</small>
           </div>
-        );
-      })}
+        ))}
+      </div>
     </div>
   );
 }
-export function Experience() {
+export function Experience({ brief = false }: { brief?: boolean }) {
   return (
-    <>
+    <div className="timeline">
       {experience.map((e) => (
         <div className="job" key={e.company}>
           <div>
             <h3>{e.company}</h3>
-            <small>{e.dates}</small>
+            {e.dates && <small>{e.dates}</small>}
           </div>
           <div>
             <strong>{e.role}</strong>
-            <p>{e.work}</p>
+            {!brief && <p>{e.work}</p>}
           </div>
         </div>
       ))}
-      <p className="aside">
-        Alongside freelance work, my independent projects include{" "}
-        <Link href="/work/url-shortener">a URL shortener</Link>,{" "}
-        <Link href="/games">game prototypes</Link> and{" "}
-        <Link href="/work#3d-modelling">Blender props</Link>.
-      </p>
-    </>
+      {brief && (
+        <div className="job">
+          <div>
+            <h3>{education.school}</h3>
+            <small>{education.dates}</small>
+          </div>
+          <strong>{education.degree}</strong>
+        </div>
+      )}
+    </div>
   );
 }
 export function Reach() {
   return (
-    <>
-      <a className="accent" href={"mailto:" + author.email}>
-        {author.email}
-      </a>
-      <Social />
-    </>
+    <a className="accent" href={"mailto:" + author.email}>
+      {author.email}
+    </a>
   );
 }

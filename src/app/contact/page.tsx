@@ -12,7 +12,10 @@ export default function Contact() {
     <main className="rail grid2 contact">
       <div>
         <h1>Get in touch</h1>
-        <p>Have a project in mind or a question about my work?</p>
+        <p>
+          Tell me about your project, a role on your team or a question about my
+          work. You can also email me directly.
+        </p>
         <Reach />
       </div>
       <ContactForm />

@@ -9,7 +9,7 @@ export const personSchema = {
   "@id": personId,
   name: author.name,
   url: absoluteUrl("/"),
-  image: absoluteUrl("/gallery/prabhat.webp"),
+  image: absoluteUrl("/gallery/prabhat-800.webp"),
   jobTitle: author.jobTitle,
   email: `mailto:${author.email}`,
   description: siteDescription,
@@ -19,6 +19,7 @@ export const personSchema = {
     addressCountry: "NP",
   },
   sameAs: author.sameAs,
+  alumniOf: { "@type": "CollegeOrUniversity", name: "Kathmandu University" },
   knowsAbout: [
     "Full-stack development",
     "GIS",
@@ -119,14 +120,14 @@ export const videoGameSchema = (game: {
   platforms: string[];
   genre: string;
   year?: string;
-  cover: { src: string };
+  cover?: { src: string };
 }) => ({
   "@context": "https://schema.org",
   "@type": "VideoGame",
   name: game.title,
   description: game.description,
   url: absoluteUrl(`/games/${game.slug}`),
-  image: absoluteUrl(game.cover.src),
+  image: game.cover ? absoluteUrl(game.cover.src) : undefined,
   gamePlatform: game.platforms,
   genre: game.genre,
   dateCreated: game.year,

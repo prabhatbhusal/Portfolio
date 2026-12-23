@@ -5,7 +5,7 @@ export const siteUrl = "https://www.prabhatbhusal.com.np";
 export const siteName = "Prabhat Bhusal";
 
 export const siteTitle =
-  "Prabhat Bhusal | Full-Stack Developer & Game/VR Developer";
+  "Prabhat Bhusal | Full-Stack & Game Developer";
 
 export const siteDescription =
   "Prabhat Bhusal builds full-stack web applications, games, VR experiences and geospatial tools in Kathmandu, Nepal. Explore his projects and technical writing.";
@@ -18,12 +18,12 @@ export const ogImage = {
   type: "image/png",
   width: 1200,
   height: 630,
-  alt: "Prabhat Bhusal — Full-Stack Developer & Game/VR Developer",
+  alt: "Prabhat Bhusal — Full-Stack & Game Developer",
 };
 
 export const author = {
   name: "Prabhat Bhusal",
-  jobTitle: "Full-Stack Developer & Game/VR Developer",
+  jobTitle: "Full-Stack & Game Developer",
   email: "prabhatbhusal777@gmail.com",
   location: "Kathmandu, Nepal",
   // profiles google uses to tie the site to a real person

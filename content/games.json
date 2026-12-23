@@ -12,21 +12,6 @@
     "role": "Design and gameplay prototyping",
     "status": "prototype",
     "featured": true,
-    "cover": {
-      "src": "/games/ridge-runner-cover.png",
-      "alt": "Ridge Runner concept cover artwork",
-      "width": 1600,
-      "height": 900
-    },
-    "shots": [
-      {
-        "src": "/games/ridge-runner-shot.png",
-        "alt": "Ridge Runner concept illustration",
-        "width": 1600,
-        "height": 900,
-        "caption": "Concept illustration"
-      }
-    ],
     "features": [],
     "tech": [
       "Unity",
@@ -34,8 +19,8 @@
     ],
     "download": null,
     "source": null,
-    "mediaKind": "concept",
-    "notes": "The design explores how the slope of a ridge can guide movement."
+    "notes": "The design explores how the slope of a ridge can guide movement.",
+    "shots": []
   },
   {
     "slug": "signal-depth",
@@ -49,21 +34,6 @@
     "genre": "Exploration / atmospheric",
     "role": "Level design and Blueprints",
     "status": "in development",
-    "cover": {
-      "src": "/games/signal-depth-cover.png",
-      "alt": "Signal Depth concept cover artwork",
-      "width": 1600,
-      "height": 900
-    },
-    "shots": [
-      {
-        "src": "/games/signal-depth-shot.png",
-        "alt": "Signal Depth concept illustration",
-        "width": 1600,
-        "height": 900,
-        "caption": "Concept illustration"
-      }
-    ],
     "features": [],
     "tech": [
       "Unreal Engine",
@@ -72,7 +42,7 @@
     ],
     "download": null,
     "source": null,
-    "mediaKind": "concept",
-    "notes": "The focus is on level layout and navigation."
+    "notes": "The focus is on level layout and navigation.",
+    "shots": []
   }
 ]

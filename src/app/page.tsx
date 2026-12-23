@@ -1,4 +1,4 @@
-import { Intro, Capabilities, Experience, Reach } from "@/components/Profile";
+import { Intro, Capabilities, Experience } from "@/components/Profile";
 import { Projects, Section, Writing } from "@/components/Collection";
 import { getProjects, getPosts } from "@/lib/content";
 export default async function Home() {
@@ -6,28 +6,30 @@ export default async function Home() {
   return (
     <main>
       <Intro />
-      <Section title="Featured projects" href="/work" label="View all projects">
-        <Projects items={projects.filter((p) => p.featured).slice(0, 6)} />
+      <Section
+        title="Selected work"
+        id="work"
+        href="/work"
+        label="View all projects"
+      >
+        <Projects items={projects.filter((p) => p.featured)} showcase />
       </Section>
-      <Section title="What I build" href="/games" label="Explore games">
+      <Section title="Capabilities" href="/games" label="Explore games">
         <Capabilities />
       </Section>
-      <Section title="Experience" href="/about" label="About me" id="about">
-        <Experience />
+      <Section
+        title="Experience & background"
+        id="about"
+        href="/about"
+        label="About me"
+      >
+        <Experience brief />
       </Section>
       {posts.length > 0 && (
-        <Section title="Recent writing" href="/blog" label="All articles">
+        <Section title="Selected writing" href="/blog" label="All writing">
           <Writing posts={posts.slice(0, 3)} />
         </Section>
       )}
-      <Section
-        title="Get in touch"
-        href="/contact"
-        label="Send a message"
-        id="contact"
-      >
-        <Reach />
-      </Section>
     </main>
   );
 }

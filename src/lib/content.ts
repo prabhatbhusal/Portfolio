@@ -49,7 +49,15 @@ function gameItem(
     status !== "released"
   )
     throw new Error("Unknown game status " + status);
-  return { ...item, engine, mediaKind, status };
+  return {
+    ...item,
+    engine,
+    mediaKind,
+    status,
+    ...(mediaKind !== "gameplay"
+      ? { cover: undefined, shots: [], video: undefined }
+      : {}),
+  };
 }
 
 export const getAllPosts = cache(async () =>
@@ -62,8 +70,7 @@ export const getAllPosts = cache(async () =>
 );
 
 /* "archived": true keeps an entry's page at its url but takes it out of
-   every list, the navbar, skills and the sitemap. only the detail pages and
-   the archive lists read the getAll* versions */
+   current lists and the sitemap. Drafts are never included in getAllPosts. */
 export const getPosts = cache(async () =>
   (await getAllPosts()).filter((post) => !post.archived),
 );

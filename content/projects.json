@@ -2,7 +2,7 @@
   {
     "slug": "rcaas-studio-platform",
     "year": "2026",
-    "role": "Studio, tour viewer and API development at RCAAS Technology",
+    "role": "I worked on the tour editor, interactive viewer and API at RCAAS Technology.",
     "highlights": [
       "Import a capture and arrange viewpoints, camera tracks and hotspots.",
       "Attach text, images, audio, video or portals to points in the scene.",
@@ -11,7 +11,6 @@
     ],
     "stack": "Full Stack",
     "sector": "Virtual tours",
-    "badge": "3d / vr",
     "featured": true,
     "title": "RCAAS Studio",
     "description": "A browser-based editor and viewer for turning 3D captures into interactive virtual tours.",
@@ -43,7 +42,26 @@
     "approach": "The Next.js studio pairs a Three.js viewer with a Node.js and Express API. Editors sign in and work within team roles. The backend supports PostgreSQL for project data, while large capture assets sync to Cloudflare R2.",
     "challenge": "Switching between day and night captures can disorient a visitor if the camera resets.",
     "solution": "Keep the camera position and direction across the switch. The floor map gives visitors a second way to orient themselves.",
-    "result": "Editors can publish a tour with viewpoints and media hotspots. Visitors can walk, fly or orbit through a Gaussian splat directly in the browser."
+    "result": "Editors can publish a tour with viewpoints and media hotspots. Visitors can walk, fly or orbit through a Gaussian splat directly in the browser.",
+    "architecture": [
+      {
+        "title": "Studio",
+        "detail": "Next.js and React for authoring"
+      },
+      {
+        "title": "Project data",
+        "detail": "Express API and PostgreSQL"
+      },
+      {
+        "title": "Capture assets",
+        "detail": "Cloudflare R2 object storage"
+      },
+      {
+        "title": "Tour viewer",
+        "detail": "Three.js and Gaussian splats"
+      }
+    ],
+    "performance": "A visitor needs the current view to respond while navigating a large capture. The tour definition holds camera positions and hotspot data separately from the splat assets. Moving a hotspot does not require replacing the underlying capture."
   },
   {
     "slug": "wooden-crate",
@@ -56,7 +74,6 @@
     ],
     "stack": "3D",
     "sector": "3D modelling",
-    "badge": "3d model",
     "featured": true,
     "title": "Wooden Crate",
     "description": "A low-poly wooden crate and my first solo Blender project: planks, cross braces and metal corner caps, finished with simple materials and lighting.",
@@ -88,7 +105,6 @@
     ],
     "stack": "Full Stack",
     "sector": "Web",
-    "badge": "tooling",
     "featured": true,
     "archived": false,
     "title": "URL Shortener",
@@ -127,8 +143,7 @@
     ],
     "stack": "3D",
     "sector": "3D modelling",
-    "badge": "3d model",
-    "featured": true,
+    "featured": false,
     "title": "Wooden Cabinet",
     "description": "A two-door wooden cabinet with panelled doors and round knobs, modelled and rendered in Blender.",
     "skills": [
@@ -158,8 +173,7 @@
     ],
     "stack": "Full Stack",
     "sector": "GIS",
-    "badge": "geospatial",
-    "featured": false,
+    "featured": true,
     "archived": false,
     "title": "Food Delivery WebGIS",
     "description": "A location-based delivery app combining an interactive Leaflet map with PostGIS spatial queries.",
@@ -191,8 +205,7 @@
     ],
     "stack": "ML",
     "sector": "Research",
-    "badge": "thesis",
-    "featured": false,
+    "featured": true,
     "title": "LiDAR Road Condition Monitor",
     "description": "My final-year research on detecting potholes and cracks in road surfaces using phone-based LiDAR.",
     "skills": [
@@ -219,7 +232,6 @@
     ],
     "stack": "ML",
     "sector": "Computer Vision",
-    "badge": "machine learning",
     "featured": false,
     "archived": false,
     "title": "Padel Shot Classification",
@@ -247,7 +259,6 @@
     ],
     "stack": "3D",
     "sector": "3D modelling",
-    "badge": "3d model",
     "featured": false,
     "title": "Wooden Stool",
     "description": "A low-poly wooden stool, my second prop after the crate: a flat seat on four legs, coloured with three simple materials and no textures.",
@@ -267,66 +278,6 @@
     "status": "Completed",
     "categories": [
       "3D modelling"
-    ]
-  },
-  {
-    "slug": "automax-ecommerce",
-    "year": "2026",
-    "role": "Full stack",
-    "highlights": [
-      "JWT auth with refresh rotation, and an admin dashboard scoped by role.",
-      "Khalti payment integration handled server side so no key ever reaches the browser.",
-      "Product listing and cart state built to survive a page reload."
-    ],
-    "stack": "Full Stack",
-    "sector": "Ecommerce",
-    "badge": "in progress",
-    "featured": false,
-    "archived": true,
-    "title": "Automax Ecommerce Platform",
-    "description": "Full-stack ecommerce platform with product listings, cart, JWT auth, admin dashboard and Khalti payment integration.",
-    "skills": [
-      "Next.js",
-      "TypeScript",
-      "Django",
-      "DRF",
-      "Khalti",
-      "PostgreSQL"
-    ],
-    "github": null,
-    "live": null,
-    "status": "Archived",
-    "categories": [
-      "Full-stack"
-    ]
-  },
-  {
-    "slug": "bhumlu-construction",
-    "year": "2025",
-    "role": "Design and build",
-    "highlights": [
-      "Project portfolio built as structured data, so adding a completed job is one entry.",
-      "Enquiry flow kept to the few fields a site manager will actually fill in."
-    ],
-    "stack": "Full Stack",
-    "sector": "Construction",
-    "badge": "client work",
-    "featured": false,
-    "archived": true,
-    "title": "Bhumlu Construction",
-    "description": "Marketing and project-portfolio site for Bhumlu Construction. Services, completed works with galleries, and an enquiry flow that reaches the right person.",
-    "skills": [
-      "Next.js",
-      "TypeScript",
-      "TailwindCSS",
-      "Django",
-      "PostgreSQL"
-    ],
-    "github": null,
-    "live": null,
-    "status": "Archived",
-    "categories": [
-      "Full-stack"
     ]
   }
 ]

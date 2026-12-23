@@ -1,6 +1,7 @@
 /* eslint-disable @next/next/no-img-element -- post images are arbitrary
    uploads (and data: urls in the admin preview); a static export has no
    optimiser, so a plain img with width/height is the honest element */
+import CopyCode from "./CopyCode";
 import React from "react";
 
 import {
@@ -71,9 +72,47 @@ const BlockView = ({ block, index }: { block: Block; index: number }) => {
       );
     case "code":
       return (
-        <pre className="mt-8 overflow-x-auto rounded-2xl border border-line bg-raised p-5 mono text-[13px] leading-relaxed text-ink">
-          <code>{highlight(block.text)}</code>
-        </pre>
+        <div className="snippet">
+          <CopyCode text={block.text} />
+          <pre
+            tabIndex={0}
+            className="mt-8 overflow-x-auto rounded-2xl border border-line bg-raised p-5 mono text-[13px] leading-relaxed text-ink"
+          >
+            <code>{highlight(block.text)}</code>
+          </pre>
+        </div>
+      );
+    case "table":
+      return (
+        <div
+          className="tableShell"
+          tabIndex={0}
+          role="region"
+          aria-label="Article table"
+        >
+          <table>
+            <thead>
+              <tr>
+                {block.headers.map((h, i) => (
+                  <th scope="col" key={i}>
+                    {h}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {block.rows.map((row, i) => (
+                <tr key={i}>
+                  {row.map((cell, j) => (
+                    <td key={j}>
+                      <InlineText text={cell} />
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       );
     case "list": {
       const List = block.ordered ? "ol" : "ul";
@@ -122,9 +161,9 @@ const BlockView = ({ block, index }: { block: Block; index: number }) => {
 /** the one template every post renders through — the site and the admin
  *  preview both use it, so what you preview is what ships */
 const PostView = ({ post }: { post: BlogPost }) => (
-  <article>
+  <article className="journal">
     <header className="rail rise flex flex-col items-center gap-6 pt-10 text-center md:pt-16">
-      <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 mono text-[12px] text-ink-faint">
+      <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 mono text-sm text-ink-faint">
         <span>
           {post.author || "Prabhat Bhusal"} · {post.category}
         </span>
@@ -151,7 +190,7 @@ const PostView = ({ post }: { post: BlogPost }) => (
           {post.tags.map((tag) => (
             <li
               key={tag}
-              className="chip rounded-full px-2.5 py-1 mono text-[11px]"
+              className="chip rounded-full px-2.5 py-1 mono text-sm"
             >
               {tag}
             </li>
@@ -168,7 +207,7 @@ const PostView = ({ post }: { post: BlogPost }) => (
           width={post.cover.w}
           height={post.cover.h}
           fetchPriority="high"
-          className="aspect-[16/9] h-auto w-full rounded-[28px] border border-line bg-raised object-cover md:rounded-[40px]"
+          className="aspect-[16/9] h-auto w-full rounded-[28px] border border-line bg-raised object-cover md:rounded-xl"
         />
       </div>
     )}

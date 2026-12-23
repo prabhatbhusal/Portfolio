@@ -15,13 +15,14 @@ import {
   siteTitle,
   siteUrl,
 } from "@/lib/seo/site";
-const geist = localFont({
-  src: "./geist.woff2",
+const inter = localFont({
+  src: "./inter.woff2",
   weight: "100 900",
   display: "swap",
+  variable: "--inter",
 });
 const themeScript =
-  "try { if ((localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'))==='dark') document.documentElement.classList.add('dark') } catch {}";
+  "try{if(localStorage.getItem('theme')==='dark'){document.documentElement.classList.add('dark');document.querySelector('meta[name=theme-color]')?.setAttribute('content','#111214')}}catch{}";
 export const metadata: Metadata = {
   // makes every relative url below (og images, canonicals) resolve absolutely
   metadataBase: new URL(siteUrl),
@@ -75,11 +76,9 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-    { media: "(prefers-color-scheme: dark)", color: "#101111" },
-  ],
+  themeColor: "#fafaf8",
   colorScheme: "light dark",
+  viewportFit: "cover",
 };
 
 export default function RootLayout({
@@ -88,7 +87,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" suppressHydrationWarning className={geist.className}>
+    <html lang="en" suppressHydrationWarning className={inter.variable}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>

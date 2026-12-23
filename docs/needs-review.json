@@ -1,0 +1,60 @@
+[
+  {
+    "slug": "automax-ecommerce",
+    "year": "2026",
+    "role": "Full stack",
+    "highlights": [
+      "JWT auth with refresh rotation, and an admin dashboard scoped by role.",
+      "Khalti payment integration handled server side so no key ever reaches the browser.",
+      "Product listing and cart state built to survive a page reload."
+    ],
+    "stack": "Full Stack",
+    "sector": "Ecommerce",
+    "featured": false,
+    "archived": true,
+    "title": "Automax Ecommerce Platform",
+    "description": "Full-stack ecommerce platform with product listings, cart, JWT auth, admin dashboard and Khalti payment integration.",
+    "skills": [
+      "Next.js",
+      "TypeScript",
+      "Django",
+      "DRF",
+      "Khalti",
+      "PostgreSQL"
+    ],
+    "github": null,
+    "live": null,
+    "status": "Archived",
+    "categories": [
+      "Full-stack"
+    ]
+  },
+  {
+    "slug": "bhumlu-construction",
+    "year": "2025",
+    "role": "Design and build",
+    "highlights": [
+      "Project portfolio built as structured data, so adding a completed job is one entry.",
+      "Enquiry flow kept to the few fields a site manager will actually fill in."
+    ],
+    "stack": "Full Stack",
+    "sector": "Construction",
+    "featured": false,
+    "archived": true,
+    "title": "Bhumlu Construction",
+    "description": "Marketing and project-portfolio site for Bhumlu Construction. Services, completed works with galleries, and an enquiry flow that reaches the right person.",
+    "skills": [
+      "Next.js",
+      "TypeScript",
+      "TailwindCSS",
+      "Django",
+      "PostgreSQL"
+    ],
+    "github": null,
+    "live": null,
+    "status": "Archived",
+    "categories": [
+      "Full-stack"
+    ]
+  }
+]

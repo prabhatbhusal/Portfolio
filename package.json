@@ -7,28 +7,24 @@
     "dev": "next dev",
     "lint": "eslint",
     "og": "node scripts/generate-og.mjs",
-    "art": "node scripts/generate-game-art.mjs",
     "test": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test src/lib/blog/format.test.mjs functions/contact.test.mjs",
     "preview": "next build && wrangler pages dev",
-    "deploy": "next build && wrangler pages deploy"
+    "deploy": "next build && wrangler pages deploy",
+    "verify": "node scripts/verify-export.mjs"
   },
   "dependencies": {
-    "clsx": "^2.1.1",
     "lucide-react": "^1.17.0",
     "motion": "^13.2.0",
     "next": "^16.3.4",
     "react": "19.2.4",
     "react-dom": "19.2.4",
-    "react-icons": "^5.6.0",
-    "tailwind-merge": "^3.6.0",
-    "three": "^0.186.1"
+    "react-icons": "^5.6.0"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
-    "@types/three": "^0.186.0",
     "babel-plugin-react-compiler": "1.0.0",
     "eslint": "^9",
     "eslint-config-next": "16.2.7",

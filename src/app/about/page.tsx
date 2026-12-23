@@ -26,9 +26,9 @@ export default function About() {
             data. How can someone explore a place from their browser?
           </p>
           <p>
-            That connection between software and space also draws me to games.
-            I’m learning how to guide movement through a level, model props in
-            Blender and build interactive worlds for PC and VR.
+            Outside work, I model wooden props in Blender and experiment with
+            terrain in Unity. I am learning how a slope or a change in lighting
+            can guide players through a level in PC and VR games.
           </p>
           <CV />
         </div>

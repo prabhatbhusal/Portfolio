@@ -1,32 +1,40 @@
-import { Head, Section, Shot, Projects } from "@/components/Collection";
+import { Section, Shot, Projects } from "@/components/Collection";
 import Link from "@/components/StaticLink";
 import { getGames, getModels } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo/metadata";
+import { ArrowUpRight } from "lucide-react";
 export const metadata = pageMetadata({
   title: "Games",
-  description:
-    "Explore my Unity and Unreal Engine projects, development notes and Blender assets.",
   path: "/games",
+  description:
+    "My independent PC game projects, Unity and Unreal Engine development notes and Blender models.",
 });
 export default async function Games() {
   return (
     <main>
-      <Head title="Games">
-        <p>
-          Independent projects in Unity and Unreal Engine. I’m exploring
-          movement, atmosphere and level design for PC games.
-        </p>
-      </Head>
-      <div className="rail grid2 gallery">
+      <div className="gameIntro">
+        <div className="rail">
+          <h1>Games</h1>
+          <p>
+            Experiments in movement, atmosphere and level design. I’m exploring
+            how terrain and architecture can guide players through a space.
+          </p>
+        </div>
+      </div>
+      <div className="rail games">
         {(await getGames()).map((g) => (
-          <Link key={g.slug} className="card" href={"/games/" + g.slug}>
-            <Shot image={g.cover} />
+          <Link className="game" key={g.slug} href={"/games/" + g.slug}>
+            {g.cover && <Shot image={g.cover} />}
             <div className="meta">
-              {g.engine} · {g.status}{" "}
-              {g.mediaKind === "concept" && "· Concept art"}
+              {g.engine} · {g.status}
             </div>
-            <h2>{g.title} ↗</h2>
-            <p>{g.tagline}</p>
+            <h2>
+              {g.title} <ArrowUpRight />
+            </h2>
+            <p>{g.description}</p>
+            <small>
+              {g.genre} · {g.platforms.join(", ")}
+            </small>
           </Link>
         ))}
       </div>

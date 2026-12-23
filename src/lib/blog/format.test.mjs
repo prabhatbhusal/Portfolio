@@ -124,3 +124,12 @@ test("Markdown passes through the same image and code validation as blocks", () 
     /src/,
   );
 });
+
+test("pipe tables validate column counts", () => {
+  const table = "| Tool | Role |\n| --- | --- |\n| React | UI |";
+  assert.equal(validatePost(post({ markdown: table })).blocks[0].type, "table");
+  assert.throws(
+    () => validatePost(post({ markdown: table + "\n| Bad |" })),
+    /width/,
+  );
+});

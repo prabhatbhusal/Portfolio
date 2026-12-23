@@ -29,6 +29,8 @@ export async function generateMetadata(props: Props) {
 }
 export default async function Detail(props: Props) {
   const p = await entry(props);
+  const entries = await getGames();
+  const index = entries.findIndex((item) => item.slug === p.slug);
   return (
     <main className="rail detail">
       <JsonLd data={videoGameSchema(p)} />
@@ -57,12 +59,7 @@ export default async function Detail(props: Props) {
           Source: p.source,
         }}
       />
-      {p.mediaKind === "concept" && (
-        <p>
-          Concept artwork only. No gameplay footage is shown in these images.
-        </p>
-      )}
-      {p.cover && <Shot image={p.cover} />}
+      {p.cover && <Shot image={p.cover} eager />}
 
       <div className="story">
         {[
@@ -103,6 +100,20 @@ export default async function Detail(props: Props) {
             <track kind="captions" srcLang="en" src={p.captions} />
           )}
         </video>
+      )}
+      {entries.length > 1 && (
+        <nav className="neighbors" aria-label="More games">
+          {[-1, 1].map((offset) => {
+            const sibling =
+              entries[(index + offset + entries.length) % entries.length];
+            return (
+              <Link key={offset} href={"/games/" + sibling.slug}>
+                <small>{offset < 0 ? "Previous" : "Next"}</small>
+                {sibling.title}
+              </Link>
+            );
+          })}
+        </nav>
       )}
     </main>
   );

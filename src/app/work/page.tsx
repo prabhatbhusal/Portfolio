@@ -1,57 +1,52 @@
+import { Head, Shot } from "@/components/Collection";
+import Archive from "@/components/Archive";
 import Link from "@/components/StaticLink";
-import { Head, Projects, Section } from "@/components/Collection";
-import { getAllProjects, getProjects } from "@/lib/content";
-import { slugify } from "@/lib/blog/format";
+import { getGames, getProjects } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo/metadata";
+import { ArrowUpRight } from "lucide-react";
 export const metadata = pageMetadata({
-  title: "Projects",
-  description:
-    "Full-stack software, GIS, reality capture, research and Blender projects by Prabhat Bhusal.",
+  title: "Work",
   path: "/work",
+  description:
+    "Full-stack software, games, 3D modelling, spatial applications and research by Prabhat Bhusal.",
 });
 export default async function Work() {
-  const all = await getProjects();
-  const archive = (await getAllProjects()).filter((p) => p.archived);
-  const categories = Array.from(new Set(all.flatMap((p) => p.categories)));
+  const [projects, games] = await Promise.all([getProjects(), getGames()]);
+  const entries = [...projects, ...games].map((p) => {
+    const game = "engine" in p;
+    const categories = game
+      ? ["Games & VR"]
+      : p.categories.map((c) =>
+          c === "Reality capture & GIS" ? "Geospatial" : c,
+        );
+    return {
+      slug: p.slug,
+      categories,
+      content: (
+        <Link
+          className="indexRow"
+          href={(game ? "/games/" : "/work/") + p.slug}
+        >
+          <div>
+            <div className="meta">
+              {[game ? p.engine : p.sector, p.year, p.status]
+                .filter(Boolean)
+                .join(" · ")}
+            </div>
+            <h2>{p.title}</h2>
+            <p>{p.description}</p>
+            <small>{(game ? p.tech : p.skills).slice(0, 5).join(" · ")}</small>
+          </div>
+          {p.cover && <Shot image={p.cover} />}
+          <ArrowUpRight aria-hidden="true" />
+        </Link>
+      ),
+    };
+  });
   return (
     <main>
-      <Head title="Projects">
-        <nav className="actions" aria-label="Project categories">
-          {categories.map((c) => (
-            <a className="accent" key={c} href={"#" + slugify(c)}>
-              {c}
-            </a>
-          ))}
-          <Link className="accent" href="/games">
-            Games ↗
-          </Link>
-        </nav>
-      </Head>
-      {categories.map((c) => (
-        <Section title={c} key={c} id={slugify(c)}>
-          {c === "Reality capture & GIS" && (
-            <p className="lead">
-              From phone LiDAR to interactive digital twins, geomatics connects
-              the measurements I collect to the places people explore on screen.
-            </p>
-          )}
-          <Projects items={all.filter((p) => p.categories[0] === c)} />
-          <div className="actions">
-            {all
-              .filter((p) => p.categories.slice(1).includes(c))
-              .map((p) => (
-                <Link key={p.slug} className="accent" href={"/work/" + p.slug}>
-                  {p.title} ↗
-                </Link>
-              ))}
-          </div>
-        </Section>
-      ))}
-      {archive.length > 0 && (
-        <Section title="Archive">
-          <Projects items={archive} />
-        </Section>
-      )}
+      <Head title="Work" />
+      <Archive items={entries} />
     </main>
   );
 }

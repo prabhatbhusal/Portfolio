@@ -3,10 +3,7 @@
 import React, { useState } from "react";
 import { ArrowRight } from "lucide-react";
 
-import { author } from "@/lib/seo/site";
-
-const labelClass =
-  "text-sm font-semibold uppercase leading-relaxed text-ink-faint";
+const labelClass = "text-sm font-medium leading-relaxed text-ink-faint";
 
 const ContactForm = () => {
   const [form, setForm] = useState({ name: "", email: "", message: "" });
@@ -77,7 +74,7 @@ const ContactForm = () => {
               value={form.name}
               onChange={set("name")}
               placeholder="Jane Doe"
-              className="field w-full rounded-xl px-4 py-3 text-[14px]"
+              className="field w-full rounded-xl px-4 py-3 text-base"
             />
           </div>
 
@@ -95,7 +92,7 @@ const ContactForm = () => {
               value={form.email}
               onChange={set("email")}
               placeholder="jane@company.com"
-              className="field w-full rounded-xl px-4 py-3 text-[14px]"
+              className="field w-full rounded-xl px-4 py-3 text-base"
             />
           </div>
         </div>
@@ -113,7 +110,7 @@ const ContactForm = () => {
             value={form.message}
             onChange={set("message")}
             placeholder="A sentence or two is plenty to start."
-            className="field w-full resize-y rounded-xl px-4 py-3 text-[14px]"
+            className="field w-full resize-y rounded-xl px-4 py-3 text-base"
           />
         </div>
 
@@ -132,22 +129,16 @@ const ContactForm = () => {
 
           <p
             role="status"
-            className="text-[11px] font-semibold leading-relaxed text-ink-soft"
+            className="text-sm font-semibold leading-relaxed text-ink-soft"
           >
             {status === "sent"
               ? "Message sent — thank you for getting in touch."
               : status === "error"
                 ? error
-                : "Tell me a little about your project."}
+                : ""}
           </p>
         </div>
       </fieldset>
-      <p className="text-[12px] leading-relaxed text-ink-soft">
-        Prefer email?{" "}
-        <a href={`mailto:${author.email}`} className="text-brand-ink underline">
-          {author.email}
-        </a>
-      </p>
     </form>
   );
 };

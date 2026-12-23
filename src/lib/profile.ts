@@ -37,22 +37,23 @@ export const experience = [
 export const capabilities = [
   {
     title: "Full-stack development",
-    text: "I build interfaces, REST APIs and data models for web applications.",
-    tools: "Next.js, React, TypeScript, Django, PostgreSQL",
+    text: "I build interfaces and APIs for tools like the RCAAS tour editor and my link analytics dashboard.",
+    tools:
+      "Next.js, React, TypeScript, Django REST Framework, Node.js, Express, PostgreSQL",
   },
   {
     title: "Game and VR development",
-    text: "I prototype movement, level layouts and navigation for PC and immersive experiences.",
-    tools: "Unity, C#, Unreal Engine, Blueprints, C++",
+    text: "I prototype movement and level layouts, and explore how people navigate virtual spaces.",
+    tools: "Unity, C#, Unreal Engine, C++, Blueprints",
   },
   {
-    title: "Real-time 3D and reality capture",
-    text: "I model props and turn captured spaces into explorable scenes for the web.",
-    tools: "Blender, Three.js, Gaussian splatting",
+    title: "Spatial engineering",
+    text: "I use spatial queries to locate riders on a map and LiDAR scans to study road surfaces.",
+    tools: "GIS, PostGIS, Leaflet, Python, LiDAR",
   },
   {
-    title: "GIS and geomatics engineering",
-    text: "I connect field measurements and spatial queries to maps and road condition research.",
-    tools: "PostGIS, Leaflet, Python, LiDAR",
+    title: "Interactive 3D",
+    text: "I model props in Blender and build browser viewers for captured places.",
+    tools: "Three.js, Blender, Gaussian splatting",
   },
 ];

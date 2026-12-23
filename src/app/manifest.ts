@@ -10,8 +10,8 @@ const manifest = (): MetadataRoute.Manifest => ({
   description: siteDescription,
   start_url: "/",
   display: "standalone",
-  background_color: "#ffffff",
-  theme_color: "#101111",
+  background_color: "#fafaf8",
+  theme_color: "#111214",
   icons: [
     { src: "/logo-192.png", sizes: "192x192", type: "image/png" },
     { src: "/logo-512.png", sizes: "512x512", type: "image/png" },
