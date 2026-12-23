@@ -3,11 +3,11 @@
   "category": "Geomatics and GIS",
   "slug": "lidar-road-defects",
   "title": "What LiDAR taught me about road defects",
-  "excerpt": "My undergraduate thesis put point clouds and YOLOv8 in the same pipeline. Most of the work was not the model.",
+  "excerpt": "For my undergraduate thesis, I used phone-based LiDAR to study potholes and cracks. The first challenge was separating the road from its surroundings.",
   "date": "2025-11-08",
   "tags": [
     "LiDAR",
-    "YOLOv8",
+    "Point clouds",
     "thesis"
   ],
   "blocks": [
@@ -17,15 +17,15 @@
     },
     {
       "type": "p",
-      "text": "Point clouds do not arrive ready to classify. Before YOLOv8 sees anything, the cloud has to be filtered, the road surface separated from everything beside it, and the result rasterised into an image the detector can work with. Each of those steps has decisions in it that change the final numbers more than the model architecture does."
+      "text": "A phone scan captures more than the road. Before looking for a crack or a pothole, I had to separate points on the road surface from the rest of the scene. That choice determines which points the classifier gets to see."
     },
     {
       "type": "p",
-      "text": "The output exports as GIS layers."
+      "text": "I compared Random Forest, PointNet++ and DGCNN. Each approach depended on how I prepared the point cloud."
     },
     {
       "type": "p",
-      "text": "That last part is the whole point. A model that emits bounding boxes in image space is a demo. A model whose output lands in a GIS as georeferenced defect polygons is something a municipality can put on a map and send a crew to."
+      "text": "For a maintenance team, location matters as much as classification. A useful next step is to map each suspected defect so a crew can find it and check it on site."
     }
   ]
 }

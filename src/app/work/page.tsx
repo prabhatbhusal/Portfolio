@@ -12,37 +12,48 @@ export const metadata = pageMetadata({
 });
 export default async function Work() {
   const [projects, games] = await Promise.all([getProjects(), getGames()]);
-  const entries = [...projects, ...games].map((p) => {
-    const game = "engine" in p;
-    const categories = game
-      ? ["Games & VR"]
-      : p.categories.map((c) =>
-          c === "Reality capture & GIS" ? "Geospatial" : c,
-        );
-    return {
-      slug: p.slug,
-      categories,
-      content: (
-        <Link
-          className="indexRow"
-          href={(game ? "/games/" : "/work/") + p.slug}
-        >
-          <div>
-            <div className="meta">
-              {[game ? p.engine : p.sector, p.year, p.status]
-                .filter(Boolean)
-                .join(" · ")}
+  const entries = [...projects, ...games.filter((g) => g.published)].map(
+    (p) => {
+      const game = "engine" in p;
+      const cover = game ? (p.coverImage ?? p.titleImage) : p.cover;
+      const categories = game
+        ? ["Games & VR"]
+        : p.categories.map((c) =>
+            c === "Reality capture & GIS" ? "Geospatial" : c,
+          );
+      return {
+        slug: p.slug,
+        categories,
+        content: (
+          <Link
+            className="indexRow"
+            href={(game ? "/games/" : "/work/") + p.slug}
+          >
+            <div>
+              <div className="meta">
+                {[
+                  game ? p.engine : p.sector,
+                  game ? p.releaseDate : p.year,
+                  p.status === "Unconfirmed" ? null : p.status,
+                ]
+                  .filter(Boolean)
+                  .join(" · ")}
+              </div>
+              <h2>{p.title}</h2>
+              <p>{p.description}</p>
+              <small>
+                {(game ? [p.engine, p.programmingLanguage] : p.skills)
+                  .slice(0, 5)
+                  .join(" · ")}
+              </small>
             </div>
-            <h2>{p.title}</h2>
-            <p>{p.description}</p>
-            <small>{(game ? p.tech : p.skills).slice(0, 5).join(" · ")}</small>
-          </div>
-          {p.cover && <Shot image={p.cover} />}
-          <ArrowUpRight aria-hidden="true" />
-        </Link>
-      ),
-    };
-  });
+            {cover && <Shot image={cover} />}
+            <ArrowUpRight aria-hidden="true" />
+          </Link>
+        ),
+      };
+    },
+  );
   return (
     <main>
       <Head title="Work" />

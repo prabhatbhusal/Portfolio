@@ -3,13 +3,13 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "build": "next build",
+    "build": "next build && node scripts/filter-game-assets.mjs",
     "dev": "next dev",
     "lint": "eslint",
     "og": "node scripts/generate-og.mjs",
     "test": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test src/lib/blog/format.test.mjs functions/contact.test.mjs",
-    "preview": "next build && wrangler pages dev",
-    "deploy": "next build && wrangler pages deploy",
+    "preview": "npm run build && wrangler pages dev",
+    "deploy": "npm run build && wrangler pages deploy",
     "verify": "node scripts/verify-export.mjs"
   },
   "dependencies": {

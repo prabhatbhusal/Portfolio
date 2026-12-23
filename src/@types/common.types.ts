@@ -54,31 +54,33 @@ export interface GameShot {
 }
 
 export interface GameItem {
-  id: number;
   slug: string;
   title: string;
-  /* one line under the title, on the card and on the detail page */
-  tagline: string;
   description: string;
+  dimension?: "2D" | "3D";
+  genre?: string;
   engine: "Unity" | "Unreal Engine";
-  platforms: string[];
-  genre: string;
-  year?: string;
-  role: string;
-  status:
-    "concept" | "prototype" | "in development" | "playable demo" | "released";
+  programmingLanguage: string;
+  projectType: "Independent" | "GameDev.tv";
+  status: "Planned" | "In Development" | "Prototype" | "Playable Demo" | "Completed" | "Released" | "Unconfirmed";
+  published: boolean;
+  featured: boolean;
+  platforms?: string[];
+  releaseDate?: string;
+  role?: string;
   notes?: string;
-  video?: string;
+  titleImage?: GameShot;
+  coverImage?: GameShot;
+  screenshots?: GameShot[];
+  gameplayVideo?: string;
   captions?: string;
-  itch?: string;
-  steam?: string;
-  featured?: boolean;
-  cover?: GameShot;
-  shots: GameShot[];
-  mediaKind?: "concept" | "gameplay";
-  /* what is actually built, one line each */
-  features: string[];
-  tech: string[];
-  download: string | null;
-  source: string | null;
+  mechanics?: string[];
+  technicalChallenges?: string;
+  lessonsLearned?: string;
+  personalContributions?: string;
+  developmentLogs?: {title: string; href: string}[];
+  githubUrl?: string;
+  itchUrl?: string;
+  steamUrl?: string;
+  downloadUrl?: string;
 }

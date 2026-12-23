@@ -40,10 +40,30 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/",
   },
+  icons: {
+    icon: [
+      {
+        url: "/favicon.ico?v=stacked",
+        sizes: "16x16 32x32 48x48",
+        type: "image/x-icon",
+      },
+      ...[16, 32, 48].map((n) => ({
+        url: "/favicon-" + n + "x" + n + ".png?v=stacked",
+        sizes: n + "x" + n,
+        type: "image/png",
+      })),
+      { url: "/favicon.svg?v=stacked", sizes: "any", type: "image/svg+xml" },
+    ],
+    apple: {
+      url: "/apple-touch-icon.png?v=stacked",
+      sizes: "180x180",
+      type: "image/png",
+    },
+  },
   category: "technology",
   openGraph: {
     type: "website",
-    siteName,
+    siteName: siteName + ".",
     title: siteTitle,
     description: siteDescription,
     url: "/",

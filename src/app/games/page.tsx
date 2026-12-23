@@ -1,13 +1,13 @@
-import { Section, Shot, Projects } from "@/components/Collection";
-import Link from "@/components/StaticLink";
+import { Section, Projects } from "@/components/Collection";
+import { GameGrid } from "@/components/Games";
 import { getGames, getModels } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo/metadata";
-import { ArrowUpRight } from "lucide-react";
+
 export const metadata = pageMetadata({
   title: "Games",
   path: "/games",
   description:
-    "My independent PC game projects, Unity and Unreal Engine development notes and Blender models.",
+    "Game development in Unity and Unreal Engine, independent PC projects and Blender models.",
 });
 export default async function Games() {
   return (
@@ -21,22 +21,8 @@ export default async function Games() {
           </p>
         </div>
       </div>
-      <div className="rail games">
-        {(await getGames()).map((g) => (
-          <Link className="game" key={g.slug} href={"/games/" + g.slug}>
-            {g.cover && <Shot image={g.cover} />}
-            <div className="meta">
-              {g.engine} · {g.status}
-            </div>
-            <h2>
-              {g.title} <ArrowUpRight />
-            </h2>
-            <p>{g.description}</p>
-            <small>
-              {g.genre} · {g.platforms.join(", ")}
-            </small>
-          </Link>
-        ))}
+      <div className="rail gameArchive">
+        <GameGrid items={await getGames()} filters />
       </div>
       <Section title="3D modelling">
         <Projects items={await getModels()} />

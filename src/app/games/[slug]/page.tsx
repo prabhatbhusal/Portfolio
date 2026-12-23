@@ -4,7 +4,8 @@ import { getGames } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo/metadata";
 import { breadcrumbSchema, videoGameSchema } from "@/lib/seo/schema";
 import JsonLd from "@/components/seo/JsonLd";
-import { Shot, Links } from "@/components/Collection";
+import { GameCover, Screenshots } from "@/components/Games";
+import { Links } from "@/components/Collection";
 
 type Props = { params: Promise<{ slug: string }> };
 export async function generateStaticParams() {
@@ -18,12 +19,14 @@ async function entry({ params }: Props) {
 }
 export async function generateMetadata(props: Props) {
   const p = await entry(props);
+  const art = p.titleImage ?? p.coverImage;
   return {
+    ...(!p.published && { robots: { index: false, follow: false } }),
     ...pageMetadata({
       title: p.title,
       description: p.description,
       path: "/games/" + p.slug,
-      image: p.cover ? { ...p.cover, url: p.cover.src } : undefined,
+      image: art ? { ...art, url: art.src } : undefined,
     }),
   };
 }
@@ -33,7 +36,11 @@ export default async function Detail(props: Props) {
   const index = entries.findIndex((item) => item.slug === p.slug);
   return (
     <main className="rail detail">
-      <JsonLd data={videoGameSchema(p)} />
+      {p.published && p.projectType === "Independent" && (
+        <JsonLd
+          data={videoGameSchema({ ...p, cover: p.titleImage ?? p.coverImage })}
+        />
+      )}
       <JsonLd
         data={breadcrumbSchema([
           { name: "Home", path: "/" },
@@ -45,7 +52,16 @@ export default async function Detail(props: Props) {
         ← All games
       </Link>
       <div className="meta">
-        {[p.genre, p.engine, ...p.platforms, p.year, p.status]
+        {[
+          p.projectType,
+          p.dimension,
+          p.genre,
+          p.engine,
+          p.programmingLanguage,
+          ...(p.platforms ?? []),
+          p.releaseDate,
+          p.status === "Unconfirmed" ? null : p.status,
+        ]
           .filter(Boolean)
           .join(" · ")}
       </div>
@@ -53,18 +69,20 @@ export default async function Detail(props: Props) {
       <p className="lead">{p.description}</p>
       <Links
         items={{
-          Download: p.download,
-          "itch.io": p.itch,
-          Steam: p.steam,
-          Source: p.source,
+          Download: p.downloadUrl,
+          "itch.io": p.itchUrl,
+          Steam: p.steamUrl,
+          Source: p.githubUrl,
         }}
       />
-      {p.cover && <Shot image={p.cover} eager />}
+      <GameCover game={p} detail />
 
       <div className="story">
         {[
           ["My role", p.role],
-          ["Tools", p.tech.join(" · ")],
+          ["Technical challenges", p.technicalChallenges],
+          ["Lessons learned", p.lessonsLearned],
+          ["My improvements", p.personalContributions],
           ["Development notes", p.notes],
         ].map(
           ([name, value]) =>
@@ -75,26 +93,29 @@ export default async function Detail(props: Props) {
               </section>
             ),
         )}
-        {p.features?.length ? (
+        {p.mechanics?.length ? (
           <section>
-            <h2>Technical features</h2>
+            <h2>Mechanics</h2>
             <ul>
-              {p.features.map((x) => (
+              {p.mechanics.map((x) => (
                 <li key={x}>{x}</li>
               ))}
             </ul>
           </section>
         ) : null}
       </div>
-      {p.shots?.map((image) => (
-        <Shot key={image.src} image={image} />
+      {p.developmentLogs?.map((log) => (
+        <Link className="accent" key={log.href} href={log.href}>
+          {log.title}
+        </Link>
       ))}
-      {p.video && (
+      {!!p.screenshots?.length && <Screenshots images={p.screenshots} />}
+      {p.gameplayVideo && (
         <video
           aria-label={p.title + " demonstration"}
           controls
           preload="none"
-          src={p.video}
+          src={p.gameplayVideo}
         >
           {p.captions && (
             <track kind="captions" srcLang="en" src={p.captions} />

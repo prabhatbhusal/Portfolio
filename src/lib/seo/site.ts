@@ -18,7 +18,7 @@ export const ogImage = {
   type: "image/png",
   width: 1200,
   height: 630,
-  alt: "Prabhat Bhusal — Full-Stack & Game Developer",
+  alt: "Prabhat Bhusal. Full-Stack & Game Developer",
 };
 
 export const author = {

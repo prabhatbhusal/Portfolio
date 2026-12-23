@@ -61,7 +61,10 @@ export default async function Detail(props: Props) {
       {p.embed && <Viewer url={p.embed} title={p.title} />}
       {p.architecture && (
         <figure className="architecture">
-          <figcaption>System overview</figcaption>
+          <figcaption className="drawingLabel">
+            <span>System overview</span>
+            <span>{p.title}</span>
+          </figcaption>
           <ol>
             {p.architecture.map((node) => (
               <li key={node.title}>

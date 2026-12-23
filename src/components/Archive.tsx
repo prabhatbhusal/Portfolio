@@ -17,9 +17,12 @@ export default function Archive({ items }: { items: Entry[] }) {
           </button>
         ))}
       </div>
-      <p className="sr-only" role="status">
-        {rows.length} projects
-      </p>
+      <div className="drawingLabel">
+        <span>Project index</span>
+        <span role="status">
+          {rows.length} {rows.length === 1 ? "entry" : "entries"}
+        </span>
+      </div>
       {rows.map((i) => (
         <div key={i.slug}>{i.content}</div>
       ))}

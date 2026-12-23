@@ -4,6 +4,11 @@ import Image from "next/image";
 const views = { contours: "Contours", mesh: "Wireframe", points: "Points" };
 export default function Terrain() {
   const [mode, setMode] = useState("contours");
+  const annotations: Record<string, string> = {
+    contours: "Lines connect equal elevations",
+    mesh: "Edges connect surface vertices",
+    points: "Points sample the terrain surface",
+  };
   const interacted = useRef(false);
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -35,19 +40,28 @@ export default function Terrain() {
   }, [mode]);
   return (
     <figure className="terrain">
-      <div ref={ref}>
-        <Image
-          src={"/gallery/" + mode + ".svg"}
-          alt={
-            "An abstract mountain represented as " +
-            views[mode as keyof typeof views].toLowerCase()
-          }
-          width={620}
-          height={430}
-          loading="lazy"
-        />
+      <div className="terrainPlot">
+        <span className="guides" aria-hidden="true" />
+        <div ref={ref}>
+          <Image
+            src={"/gallery/" + mode + ".svg"}
+            alt={
+              "An abstract mountain represented as " +
+              views[mode as keyof typeof views].toLowerCase()
+            }
+            width={620}
+            height={430}
+            loading="lazy"
+          />
+        </div>
       </div>
-      <figcaption>Abstract terrain study</figcaption>
+      <figcaption className="mono" aria-live="polite">
+        <span className="drawingLabel">
+          <span>Terrain study</span>
+          <span>{views[mode as keyof typeof views]}</span>
+        </span>
+        {annotations[mode]}
+      </figcaption>
       <div className="modes" role="group" aria-label="Terrain representation">
         {Object.entries(views).map(([k, label]) => (
           <button

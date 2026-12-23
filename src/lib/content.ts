@@ -1,11 +1,16 @@
 import fs from "node:fs";
 import path from "node:path";
 import projects from "../../content/projects.json";
-import games from "../../content/games.json";
+import { games } from "../../content/games";
 import photos from "../../content/photos.json";
 import { cache } from "react";
 
-import type { GalleryItem, GameItem, WorkProject } from "@/@types/common.types";
+import type {
+  GalleryItem,
+  GameShot,
+  GameItem,
+  WorkProject,
+} from "@/@types/common.types";
 import { validatePost } from "@/lib/blog/format";
 
 /* the site is static: everything it shows is read from content/ at build
@@ -25,38 +30,36 @@ function numbered<T extends { slug: string }>(items: T[]) {
     return { ...item, id: i + 1 };
   });
 }
-function gameItem(
-  item: Omit<GameItem, "engine" | "mediaKind" | "status"> & {
-    engine: string;
-    mediaKind?: string;
-    status: string;
-  },
-): GameItem {
-  const { engine, mediaKind, status } = item;
-  if (engine !== "Unity" && engine !== "Unreal Engine")
-    throw new Error("Unknown engine " + engine);
-  if (
-    mediaKind !== undefined &&
-    mediaKind !== "concept" &&
-    mediaKind !== "gameplay"
-  )
-    throw new Error("Unknown media type");
-  if (
-    status !== "concept" &&
-    status !== "prototype" &&
-    status !== "in development" &&
-    status !== "playable demo" &&
-    status !== "released"
-  )
-    throw new Error("Unknown game status " + status);
+function gameItem(item: GameItem): GameItem {
+  const base = "/images/games/" + item.slug;
+  const dir = path.join(process.cwd(), "public", base);
+  const files = fs.existsSync(dir)
+    ? fs
+        .readdirSync(dir)
+        .filter((file) =>
+          /^(title|cover|screenshot-\d+)\.(avif|webp|png|jpe?g)$/i.test(file),
+        )
+        .sort((a, b) => a.localeCompare(b, "en", { numeric: true }))
+    : [];
+  const shot = (file: string, label: string): GameShot => ({
+    src: base + "/" + file,
+    alt: item.title + " " + label,
+    width: 1600,
+    height: 900,
+  });
+  function art(kind: string) {
+    const file = files.find((f) => f.toLowerCase().startsWith(kind + "."));
+    return file ? shot(file, kind + " artwork") : undefined;
+  }
   return {
     ...item,
-    engine,
-    mediaKind,
-    status,
-    ...(mediaKind !== "gameplay"
-      ? { cover: undefined, shots: [], video: undefined }
-      : {}),
+    titleImage: item.titleImage ?? art("title"),
+    coverImage: item.coverImage ?? art("cover"),
+    screenshots:
+      item.screenshots ??
+      files
+        .filter((f) => /^screenshot/i.test(f))
+        .map((f, i) => shot(f, "gameplay screenshot " + (i + 1))),
   };
 }
 
@@ -88,7 +91,11 @@ export const getModels = cache(async () =>
   (await getProjects()).filter((project) => project.stack === "3D"),
 );
 
-export const getGames = cache(async () => numbered(games).map(gameItem));
+export const getGames = cache(async () =>
+  numbered(games)
+    .filter((g) => g.published || process.env.NODE_ENV === "development")
+    .map(gameItem),
+);
 
 export const getPhotos = cache(async () =>
   numbered<Omit<GalleryItem, "id">>(photos),

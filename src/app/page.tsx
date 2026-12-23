@@ -1,7 +1,11 @@
 import { Intro, Capabilities, Experience } from "@/components/Profile";
 import { Projects, Section, Writing } from "@/components/Collection";
-import { getProjects, getPosts } from "@/lib/content";
+import { GameGrid } from "@/components/Games";
+import { getGames, getProjects, getPosts } from "@/lib/content";
 export default async function Home() {
+  const featured = (await getGames())
+    .filter((g) => g.featured && (g.coverImage || g.titleImage))
+    .slice(0, 3);
   const [projects, posts] = await Promise.all([getProjects(), getPosts()]);
   return (
     <main>
@@ -14,6 +18,11 @@ export default async function Home() {
       >
         <Projects items={projects.filter((p) => p.featured)} showcase />
       </Section>
+      {featured.length > 0 && (
+        <Section title="Selected games" href="/games" label="All games">
+          <GameGrid items={featured} />
+        </Section>
+      )}
       <Section title="Capabilities" href="/games" label="Explore games">
         <Capabilities />
       </Section>

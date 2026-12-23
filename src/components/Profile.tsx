@@ -1,4 +1,4 @@
-import { ArrowDown, ArrowUpRight, Download, MapPin } from "lucide-react";
+import { ArrowDown, ArrowUpRight, Download, MapPin, Mail } from "lucide-react";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 import { author } from "@/lib/seo/site";
 import { resume, capabilities, experience, education } from "@/lib/profile";
@@ -14,18 +14,20 @@ export function CV() {
 export function Portrait() {
   return (
     <div className="portrait">
-      {/* Static export uses pre-generated sources instead of an image server. */}
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        width="800"
-        height="1000"
-        fetchPriority="high"
-        loading="eager"
-        src="/gallery/prabhat-800.webp"
-        srcSet="/gallery/prabhat-400.webp 400w, /gallery/prabhat-800.webp 800w, /gallery/prabhat-1200.webp 1200w"
-        sizes="(max-width: 720px) 88vw, (max-width: 1200px) 34vw, 408px"
-        alt="Prabhat Bhusal wearing sunglasses and a black jacket in front of an arched doorway"
-      />
+      <div className="portraitPrint">
+        {/* Static export uses pre-generated sources instead of an image server. */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          width="800"
+          height="1000"
+          fetchPriority="high"
+          loading="eager"
+          src="/gallery/prabhat-800.webp"
+          srcSet="/gallery/prabhat-400.webp 400w, /gallery/prabhat-800.webp 800w, /gallery/prabhat-1200.webp 1200w"
+          sizes="(max-width: 720px) 88vw, (max-width: 1200px) 34vw, 408px"
+          alt="Prabhat Bhusal wearing sunglasses and a black jacket in front of an arched doorway"
+        />
+      </div>
     </div>
   );
 }
@@ -113,8 +115,13 @@ export function Experience({ brief = false }: { brief?: boolean }) {
 }
 export function Reach() {
   return (
-    <a className="accent" href={"mailto:" + author.email}>
-      {author.email}
+    <a
+      className="iconLink"
+      href={"mailto:" + author.email}
+      aria-label={"Email Prabhat Bhusal at " + author.email}
+      title={author.email}
+    >
+      <Mail size={23} />
     </a>
   );
 }

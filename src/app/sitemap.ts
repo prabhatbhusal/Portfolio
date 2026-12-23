@@ -35,12 +35,14 @@ const sitemap = async (): Promise<MetadataRoute.Sitemap> => {
     }),
   );
 
-  const gameRoutes: MetadataRoute.Sitemap = (await getGames()).map((game) => ({
-    url: absoluteUrl(`/games/${game.slug}`),
-    lastModified: buildDate,
-    changeFrequency: "yearly",
-    priority: 0.7,
-  }));
+  const gameRoutes: MetadataRoute.Sitemap = (await getGames())
+    .filter((g) => g.published)
+    .map((game) => ({
+      url: absoluteUrl(`/games/${game.slug}`),
+      lastModified: buildDate,
+      changeFrequency: "yearly",
+      priority: 0.7,
+    }));
 
   // posts carry a real publish date, so use it instead of the build stamp
   const blogRoutes: MetadataRoute.Sitemap = (await getPosts()).map((post) => ({

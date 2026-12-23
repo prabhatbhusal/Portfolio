@@ -117,8 +117,8 @@ export const videoGameSchema = (game: {
   title: string;
   description: string;
   engine: string;
-  platforms: string[];
-  genre: string;
+  platforms?: string[];
+  genre?: string;
   year?: string;
   cover?: { src: string };
 }) => ({

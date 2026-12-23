@@ -136,7 +136,7 @@ figcaption,
   inset: 0 0 auto;
   height: 100%;
   background: var(--bg);
-  border-bottom: 1px solid transparent;
+  border-bottom: 1px solid var(--line);
   transition:
     height 0.24s,
     border-color 0.24s;
@@ -179,7 +179,6 @@ figcaption,
 .actions,
 .baseline,
 .baseline a,
-.footlinks a,
 .row,
 .modes,
 .filters,
@@ -347,23 +346,20 @@ figcaption,
   pointer-events: none;
   content: "";
   position: absolute;
-  inset: 4% -41% 0 -35%;
+  inset: -8% -23%;
   background: var(--accent);
-  opacity: 0.21;
-  mask: url("/gallery/plan.svg") center/contain no-repeat;
+  mask: url("/gallery/guides.svg") center/contain no-repeat;
   z-index: -1;
-  transform: rotate(-33deg);
 }
 .hero .portrait:after {
   content: "";
   position: absolute;
-  right: -24px;
-  top: 8px;
-  width: 15px;
-  height: 15px;
-  background:
-    linear-gradient(var(--accent), var(--accent)) center/100% 1px no-repeat,
-    linear-gradient(var(--accent), var(--accent)) center/1px 100% no-repeat;
+  inset: -7% -32%;
+  z-index: -2;
+  background: var(--accent);
+  mask: url("/gallery/plan.svg") center/contain no-repeat;
+  opacity: 0.13;
+  transform: rotate(-33deg);
 }
 main:has(.hero) {
   overflow: clip;
@@ -391,7 +387,7 @@ main:has(.hero) {
 .baseline a:hover,
 .writing:hover h3,
 .indexRow:hover h2,
-.game:hover h2,
+.game:hover :is(h2, h3),
 .portfolio a:hover,
 .accent:hover {
   color: var(--accent);
@@ -418,7 +414,6 @@ main:has(.hero) {
 .accent svg,
 .go svg,
 .portfolio svg,
-.footlinks svg,
 .indexRow svg,
 .game svg,
 .primary svg {
@@ -427,7 +422,6 @@ main:has(.hero) {
 }
 .accent:hover svg,
 .portfolio a:hover svg,
-.footlinks a:hover svg,
 .indexRow:hover svg,
 .game:hover svg {
   transform: translate(2px, -2px);
@@ -479,7 +473,7 @@ figcaption {
   transform: scale(1.025);
 }
 .copy h3 a,
-.game h2 {
+.game :is(h2, h3) {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -551,7 +545,8 @@ figcaption {
   text-align: center;
   border: 1px solid var(--line);
   background: var(--alt);
-  padding: 20px 0;
+  padding: 0 0 12px;
+  border-radius: 6px;
 }
 .terrain img {
   width: 96%;
@@ -635,25 +630,38 @@ footer {
   width: 0.85em;
   height: 0.85em;
 }
-.mail {
-  display: inline-block;
-  margin-top: 25px;
-  font-size: clamp(18px, 1.7vw, 25px);
-  letter-spacing: -0.035em;
-  text-decoration: underline;
-  text-underline-offset: 6px;
-  text-decoration-thickness: 1px;
+.footlinks,
+.footNav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(2px, 0.9vw, 14px);
 }
 .footlinks {
-  display: grid;
-  grid-template-columns: auto auto;
-  column-gap: 38px;
+  flex-shrink: 0;
 }
-.footlinks a,
-.baseline a {
-  gap: 8px;
-  min-height: 44px;
-  font-weight: 500;
+.iconLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  color: var(--ink);
+  border-radius: 50%;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+.iconLink:is(:hover, :focus-visible) {
+  background: var(--panel);
+  color: var(--accent);
+}
+.contact .iconLink {
+  margin-top: 16px;
+  color: var(--accent);
+  border: 1px solid var(--line);
+}
+.footNav {
+  gap: 4px;
 }
 .baseline {
   gap: 10px 28px;
@@ -710,7 +718,7 @@ footer {
 }
 .indexRow {
   display: grid;
-  grid-template-columns: 1fr minmax(180px, 24%) 28px;
+  grid-template-columns: 1fr minmax(180px, 24%) 32px;
   gap: 5%;
   align-items: center;
   padding: 32px 0;
@@ -797,20 +805,33 @@ footer {
   padding-left: 20px;
 }
 .architecture {
-  padding: 24px;
-  background: var(--alt);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--line);
 }
 .architecture figcaption {
-  margin-top: 0;
+  margin: 0;
 }
 .architecture ol {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 24px;
+  gap: 1px;
+  counter-reset: component;
 }
 .architecture li {
-  border-top: 2px solid var(--accent);
-  padding: 15px 0 0;
+  background: var(--alt);
+  padding: 20px;
+  counter-increment: component;
+}
+.architecture li:before {
+  content: counter(component, decimal-leading-zero);
+  display: block;
+  margin-bottom: 16px;
+  font:
+    13px ui-monospace,
+    Consolas,
+    monospace;
+  color: var(--accent);
 }
 .architecture p {
   font-size: 15px;
@@ -918,6 +939,9 @@ th {
   }
   .controls {
     gap: 12px;
+  }
+  .hero .portrait:before {
+    inset: -6% -18%;
   }
   .hero .portrait {
     width: 81%;
@@ -1027,9 +1051,7 @@ th {
   .invitation {
     align-items: flex-start;
   }
-  .footlinks {
-    column-gap: 18px;
-  }
+
   .about {
     grid-template-columns: 0.8fr 1fr;
     gap: 22px;
@@ -1146,7 +1168,6 @@ th {
   }
   .terrain {
     order: 2;
-    padding: 8px 0 14px;
   }
   .ability:first-child {
     padding-top: 0;
@@ -1161,8 +1182,6 @@ th {
   }
   .footlinks {
     margin-top: 25px;
-    width: fit-content;
-    column-gap: 36px;
   }
   .baseline {
     gap: 6px 18px;
@@ -1217,11 +1236,9 @@ th {
   .detail figure {
     margin: 24px 0;
   }
-  .architecture ol {
-    gap: 14px;
-  }
-  .architecture {
-    padding: 16px;
+  .architecture li {
+    padding: 14px;
+    overflow-wrap: anywhere;
   }
   .neighbors {
     font-size: 16px;
@@ -1368,6 +1385,9 @@ th {
   .hero {
     padding-block: 32px 44px;
   }
+  .hero .portrait:before {
+    inset: -6% -20%;
+  }
   .hero .portrait {
     width: min(77%, 328px);
   }
@@ -1409,9 +1429,6 @@ body:has(.contact) .invitation {
   display: block;
 }
 body:has(.contact) .footlinks {
-  display: flex;
-  gap: 10px 28px;
-  flex-wrap: wrap;
   margin: 0;
 }
 .contact p[role="status"] {
@@ -1563,4 +1580,442 @@ main:has(.journal) > .rail {
     padding-left: env(safe-area-inset-left);
     padding-right: env(safe-area-inset-right);
   }
+}
+
+.gameArchive .game h2 {
+  letter-spacing: -0.04em;
+}
+.gameArchive {
+  padding-top: var(--space);
+}
+.games {
+  padding-top: 0;
+  gap: 32px 24px;
+}
+.game {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.game :is(h2, h3) {
+  font-size: clamp(23px, 2vw, 30px);
+}
+.game .accent {
+  margin-top: auto;
+  padding-top: 18px;
+  align-self: start;
+}
+.gameCover {
+  aspect-ratio: 16/9;
+  display: grid;
+  place-items: center;
+  background: var(--alt);
+  container-type: inline-size;
+}
+.gameCover img {
+  min-width: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  min-height: 0;
+}
+.gameCover span {
+  font-size: 9cqw;
+  letter-spacing: -0.06em;
+  font-weight: 680;
+  line-height: 1.1;
+  text-align: center;
+  max-width: 90%;
+  text-wrap: balance;
+}
+.gameCover i {
+  color: var(--accent);
+  font-style: normal;
+}
+.gameCover > * {
+  transition: transform 0.32s var(--ease);
+}
+.game:hover .gameCover > * {
+  transform: scale(1.025);
+}
+@media (min-width: 1024px) {
+  .games {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 639px) {
+  .games {
+    grid-template-columns: 1fr;
+  }
+}
+@media (min-width: 640px) and (max-width: 1023px) {
+  .games {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.screens {
+  margin: 36px auto;
+}
+.expandShot {
+  position: relative;
+  width: 100%;
+}
+.expandShot svg {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  color: white;
+  background: #111214;
+  padding: 6px;
+  width: 38px;
+  height: 38px;
+  border-radius: 6px;
+}
+.largeShot {
+  width: 100%;
+  aspect-ratio: 16/9;
+  object-fit: contain;
+  background: var(--alt);
+  touch-action: pan-y pinch-zoom;
+}
+.thumbs {
+  display: flex;
+  gap: 8px;
+  overflow: auto;
+  padding: 6px;
+}
+.thumbs button {
+  flex: 0 0 110px;
+}
+.thumbs img {
+  aspect-ratio: 16/9;
+  object-fit: cover;
+}
+.thumbs [aria-pressed="true"] {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.screens dialog {
+  margin: auto;
+  max-width: none;
+  max-height: none;
+  width: 100%;
+  height: 100dvh;
+  background: var(--bg);
+  color: var(--ink);
+  padding: 12px;
+}
+.screens dialog[open] {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.screens dialog .largeShot {
+  max-height: calc(100dvh - 136px);
+}
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .largeShot {
+    animation: shotIn 0.22s var(--ease);
+  }
+}
+@keyframes shotIn {
+  from {
+    opacity: 0.65;
+  }
+}
+/* A fixed drawing grid keeps the three terrain views aligned. */
+.terrainPlot {
+  position: relative;
+  padding: 5% 0;
+  --grid-line: color-mix(in srgb, var(--accent) 7%, transparent);
+  background:
+    linear-gradient(var(--grid-line) 1px, transparent 1px) center / 28px 28px,
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px) center / 28px
+      28px;
+}
+.terrainPlot .guides {
+  position: absolute;
+  inset: 0;
+  mask: url("/gallery/guides.svg") center/contain no-repeat;
+  background: var(--accent);
+}
+.terrainPlot:before,
+.terrainPlot:after {
+  content: "";
+  position: absolute;
+  top: 6%;
+  bottom: 6%;
+  width: 12px;
+  left: 5%;
+  background:
+    linear-gradient(var(--accent), var(--accent)) center top 6px/100% 1px,
+    linear-gradient(var(--accent), var(--accent)) center top/1px 12px,
+    linear-gradient(var(--accent), var(--accent)) center bottom 6px/100% 1px,
+    linear-gradient(var(--accent), var(--accent)) center bottom/1px 12px;
+  background-repeat: no-repeat;
+  opacity: 0.64;
+}
+.terrainPlot:after {
+  left: auto;
+  right: 5%;
+}
+.terrain figcaption {
+  font-size: 13px;
+  margin: 0 0 6px;
+}
+.terrain figcaption .drawingLabel {
+  margin-bottom: 16px;
+}
+
+.drawingLabel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  background: #203d37;
+  color: #fafaf8;
+  padding: 9px 18px;
+  font:
+    500 12px/1.45 ui-monospace,
+    Consolas,
+    monospace;
+  letter-spacing: 0.025em;
+}
+.drawingLabel > :last-child {
+  text-align: right;
+}
+.dark .drawingLabel {
+  background: #25453f;
+}
+.archive .drawingLabel {
+  border-radius: 5px 5px 0 0;
+}
+.indexRow > svg {
+  width: 32px;
+  height: 32px;
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: var(--accent);
+}
+.indexRow:is(:hover, :focus-visible) > svg {
+  border-color: currentColor;
+}
+.location {
+  font-family: ui-monospace, Consolas, monospace;
+  letter-spacing: 0.01em;
+  font-size: 14px;
+}
+main {
+  counter-reset: chapter;
+}
+.band {
+  counter-increment: chapter;
+}
+.band .heading h2:before {
+  content: counter(chapter, decimal-leading-zero);
+  display: inline-block;
+  margin-right: 14px;
+  vertical-align: middle;
+  color: var(--accent);
+  font:
+    500 12px/1.5 ui-monospace,
+    Consolas,
+    monospace;
+  letter-spacing: 0.04em;
+  border-top: 1px solid currentColor;
+  padding-right: 8px;
+}
+@media (min-width: 721px) {
+  .band .heading:before {
+    content: "";
+    order: 1;
+    flex: 1;
+    height: 1px;
+    background: var(--line);
+    margin-inline: 10px;
+  }
+  .band .heading .accent {
+    order: 2;
+  }
+}
+@media (max-width: 720px) {
+  .band .heading h2:before {
+    display: none;
+  }
+}
+
+.indexRow,
+.ability,
+.story section {
+  position: relative;
+}
+:is(.indexRow, .ability:not(:first-child), .story section):before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  height: 1px;
+  width: 22px;
+  background: var(--accent);
+  transition: width 0.28s var(--ease);
+}
+.indexRow:is(:hover, :focus-visible):before {
+  width: 64px;
+}
+.baseline .identity {
+  font-size: 17px;
+  display: inline;
+}
+.identity {
+  white-space: nowrap;
+}
+
+@media (max-width: 380px) {
+  .footlinks {
+    gap: 0;
+  }
+}
+
+/* Registration marks align the masthead with the content rail. */
+.bar:before,
+.bar:after {
+  content: "";
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+  width: 9px;
+  height: 9px;
+  pointer-events: none;
+  background:
+    linear-gradient(var(--accent), var(--accent)) center/100% 1px no-repeat,
+    linear-gradient(var(--accent), var(--accent)) center/1px 100% no-repeat;
+}
+.bar:after {
+  left: auto;
+  right: 0;
+}
+.navlink {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.navlink:before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  transition:
+    transform 0.2s var(--ease),
+    background-color 0.2s,
+    border-radius 0.2s;
+}
+.navlink:is(:hover, :focus-visible, [aria-current]):before {
+  color: var(--accent);
+  background: currentColor;
+  border-radius: 0;
+  transform: rotate(45deg);
+}
+@media (min-width: 1141px) {
+  .navlink {
+    font:
+      500 14px/1.35 ui-monospace,
+      Consolas,
+      monospace;
+  }
+}
+@media (min-width: 941px) and (max-width: 1140px) {
+  .bar nav {
+    gap: 16px;
+  }
+  .navlink {
+    gap: 6px;
+  }
+  .controls {
+    gap: 8px;
+  }
+}
+@media (max-width: 720px) {
+  .bar:before,
+  .bar:after {
+    display: none;
+  }
+}
+/* The paint and photo move together inside the stationary survey guides. */
+.hero .portraitPrint {
+  position: relative;
+  isolation: isolate;
+}
+.hero .portraitPrint:before {
+  content: "";
+  position: absolute;
+  inset: -1% -6%;
+  z-index: -1;
+  background: var(--accent);
+  mask: url("/gallery/splash.webp") center/100% 100% no-repeat;
+  transform: rotate(5deg);
+}
+.hero .portraitPrint img {
+  mask: url("/gallery/splash.webp") center/100% 100% no-repeat;
+  border-radius: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero .portraitPrint {
+    animation: portraitFloat 4.8s ease-in-out 0.55s;
+  }
+  .hero .portrait:hover .portraitPrint {
+    translate: 0 -5px;
+  }
+  .hero .portraitPrint {
+    transition: translate 0.6s var(--ease);
+  }
+}
+@keyframes portraitFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  35% {
+    transform: translateY(-8px);
+  }
+  75% {
+    transform: translateY(3px);
+  }
+}
+@media (max-width: 720px) {
+  .hero .portraitPrint:before {
+    inset: 0 -2%;
+    transform: rotate(2deg);
+  }
+}
+.writing,
+.baseline {
+  position: relative;
+}
+.writing:before,
+.baseline:before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 0;
+  width: 22px;
+  height: 1px;
+  background: var(--accent);
+  transition: width 0.25s var(--ease);
+}
+.writing:is(:hover, :focus-visible):before {
+  width: 64px;
+}
+.gameCover:has(span) {
+  background-color: var(--alt);
+  --rule: color-mix(in srgb, var(--accent) 6%, transparent);
+  background-image:
+    linear-gradient(var(--rule) 1px, transparent 1px),
+    linear-gradient(90deg, var(--rule) 1px, transparent 1px);
+  background-size: 32px 32px;
+  background-position: center;
 }

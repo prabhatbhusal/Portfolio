@@ -46,7 +46,7 @@ export const pageMetadata = ({
       title: fullTitle,
       description,
       url: path,
-      siteName,
+      siteName: siteName + ".",
       locale: siteLocale,
       images: [image],
       ...(type === "article" && publishedTime
