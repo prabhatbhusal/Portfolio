@@ -30,7 +30,10 @@ export const InlineText = ({ text }: { text: string }) => (
             <a
               key={i}
               href={part.href}
-              {...(external && { target: "_blank", rel: "noopener noreferrer" })}
+              {...(external && {
+                target: "_blank",
+                rel: "noopener noreferrer",
+              })}
             >
               {part.text}
             </a>
@@ -43,12 +46,12 @@ export const InlineText = ({ text }: { text: string }) => (
   </>
 );
 
-const BlockView = ({ block }: { block: Block }) => {
+const BlockView = ({ block, index }: { block: Block; index: number }) => {
   switch (block.type) {
     case "h2":
       return (
         <h2
-          id={slugify(block.text)}
+          id={slugify(block.text) + "-" + index}
           className="display mt-14 text-2xl font-bold leading-tight text-ink md:text-[2rem]"
         >
           {block.text}
@@ -69,7 +72,7 @@ const BlockView = ({ block }: { block: Block }) => {
     case "code":
       return (
         <pre className="mt-8 overflow-x-auto rounded-2xl border border-line bg-raised p-5 mono text-[13px] leading-relaxed text-ink">
-          <code>{block.text}</code>
+          <code>{highlight(block.text)}</code>
         </pre>
       );
     case "list": {
@@ -122,7 +125,13 @@ const PostView = ({ post }: { post: BlogPost }) => (
   <article>
     <header className="rail rise flex flex-col items-center gap-6 pt-10 text-center md:pt-16">
       <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 mono text-[12px] text-ink-faint">
-        {post.date && <time dateTime={post.date}>{formatDate(post.date, "long")}</time>}
+        <span>
+          {post.author || "Prabhat Bhusal"} · {post.category}
+        </span>
+        {post.updated && <span>Updated {formatDate(post.updated)}</span>}
+        {post.date && (
+          <time dateTime={post.date}>{formatDate(post.date, "long")}</time>
+        )}
         <span aria-hidden="true">·</span>
         <span>{readingTime(post)}</span>
       </div>
@@ -140,7 +149,10 @@ const PostView = ({ post }: { post: BlogPost }) => (
       {post.tags.length > 0 && (
         <ul className="flex flex-wrap justify-center gap-1.5">
           {post.tags.map((tag) => (
-            <li key={tag} className="chip rounded-full px-2.5 py-1 mono text-[11px]">
+            <li
+              key={tag}
+              className="chip rounded-full px-2.5 py-1 mono text-[11px]"
+            >
               {tag}
             </li>
           ))}
@@ -164,8 +176,21 @@ const PostView = ({ post }: { post: BlogPost }) => (
     <div className="rail pb-16 pt-6 md:pb-24 md:pt-10">
       {/* measure kept near 70 characters so long reads stay comfortable */}
       <div className="prose-post mx-auto max-w-[68ch]">
+        {post.blocks.filter((b) => b.type === "h2").length >= 3 && (
+          <nav className="toc" aria-label="Table of contents">
+            <strong>On this page</strong>
+            {post.blocks.map(
+              (b, i) =>
+                b.type === "h2" && (
+                  <a key={i} href={"#" + slugify(b.text) + "-" + i}>
+                    {b.text}
+                  </a>
+                ),
+            )}
+          </nav>
+        )}
         {post.blocks.map((block, i) => (
-          <BlockView key={i} block={block} />
+          <BlockView index={i} key={i} block={block} />
         ))}
       </div>
     </div>
@@ -173,3 +198,29 @@ const PostView = ({ post }: { post: BlogPost }) => (
 );
 
 export default PostView;
+
+// Render tokens as React text, never raw HTML.
+function highlight(code: string) {
+  return code
+    .split(
+      /("[^"\n]*"|'[^'\n]*'|\/\/[^\n]*|#[^\n]*|\b(?:let|const|return|function|async|await|export|import|from|class|def|if|else|for|in|while|true|false|null|select|where|join|on|order|by|limit|as|\d+)\b)/gi,
+    )
+    .map((token, i) =>
+      i % 2 ? (
+        <span
+          className={
+            /^['"]/.test(token)
+              ? "literal"
+              : /^(#|\/\/)/.test(token)
+                ? "comment"
+                : "keyword"
+          }
+          key={i}
+        >
+          {token}
+        </span>
+      ) : (
+        token
+      ),
+    );
+}

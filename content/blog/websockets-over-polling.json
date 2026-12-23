@@ -1,4 +1,6 @@
 {
+  "status": "published",
+  "category": "Full-Stack Development",
   "slug": "websockets-over-polling",
   "archived": true,
   "title": "Why I stopped polling for live positions",

@@ -1,6 +1,6 @@
 import React from "react";
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/StaticLink";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 
@@ -26,11 +26,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!post) return { title: "Not found" };
 
   const meta = pageMetadata({
-    title: post.title,
-    description: post.excerpt,
+    title: post.seoTitle || post.title,
+    description: post.seoDescription || post.excerpt,
     path: `/blog/${slug}`,
     type: "article",
     publishedTime: post.date,
+    modifiedTime: post.updated,
+    author: post.author,
     tags: post.tags,
     ...(post.cover?.w && post.cover.h
       ? {
@@ -57,9 +59,12 @@ const Page = async ({ params }: Props) => {
   // next is always a live post other than this one; from an archived post
   // (index -1) that is the newest, which leads back into current writing
   const posts = await getPosts();
-  const index = posts.findIndex((item) => item.slug === slug);
-  const others = posts.length - (index === -1 ? 0 : 1);
-  const next = others > 0 ? posts[(index + 1) % posts.length] : null;
+  const candidates = posts.filter((p) => p.slug !== slug);
+  const related = candidates.find(
+    (p) =>
+      p.category === post.category || p.tags.some((t) => post.tags.includes(t)),
+  );
+  const next = related ?? candidates[0];
 
   return (
     <main>
@@ -97,7 +102,7 @@ const Page = async ({ params }: Props) => {
             className="surface lift group flex flex-col gap-2 rounded-2xl p-6 md:p-8"
           >
             <span className="mono text-[10px] uppercase tracking-[0.2em] text-ink-faint">
-              read next
+              {related ? "Related article" : "Read next"}
             </span>
 
             <span className="display flex items-center gap-3 text-xl font-bold text-ink transition-colors duration-300 group-hover:text-brand-ink md:text-2xl">

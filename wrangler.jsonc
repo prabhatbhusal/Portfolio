@@ -1,7 +1,7 @@
 {
 	"$schema": "node_modules/wrangler/config-schema.json",
-	// the cloudflare pages project. static files only: `npm run build` writes
-	// them to out/, and pages publishes that folder as is
+	// the cloudflare pages project. `npm run build` writes pages to out/;
+	// functions/api/contact.js handles contact delivery
 	"name": "portfolio",
 	"pages_build_output_dir": "./out",
 	"compatibility_date": "2026-10-16"

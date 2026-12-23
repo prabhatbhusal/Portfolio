@@ -9,7 +9,7 @@ export const personSchema = {
   "@id": personId,
   name: author.name,
   url: absoluteUrl("/"),
-  image: absoluteUrl("/logo-512.png"),
+  image: absoluteUrl("/gallery/prabhat.webp"),
   jobTitle: author.jobTitle,
   email: `mailto:${author.email}`,
   description: siteDescription,
@@ -20,6 +20,9 @@ export const personSchema = {
   },
   sameAs: author.sameAs,
   knowsAbout: [
+    "Full-stack development",
+    "GIS",
+    "Geomatics",
     "Game development",
     "Virtual reality",
     "Unity",
@@ -45,9 +48,7 @@ export const websiteSchema = {
 };
 
 /** breadcrumbs give search results the "site › work › project" trail */
-export const breadcrumbSchema = (
-  crumbs: { name: string; path: string }[],
-) => ({
+export const breadcrumbSchema = (crumbs: { name: string; path: string }[]) => ({
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   itemListElement: crumbs.map((crumb, idx) => ({
@@ -64,13 +65,21 @@ export const blogPostingSchema = (post: {
   excerpt: string;
   date: string;
   tags: string[];
+  updated?: string;
+  author?: string;
+  category?: string;
+  cover?: { src: string };
 }) => ({
   "@context": "https://schema.org",
   "@type": "BlogPosting",
   headline: post.title,
   description: post.excerpt,
   datePublished: post.date,
-  dateModified: post.date,
+  dateModified: post.updated ?? post.date,
+  articleSection: post.category,
+  image: post.cover?.src
+    ? new URL(post.cover.src, absoluteUrl()).href
+    : absoluteUrl("/og.png"),
   keywords: post.tags.join(", "),
   inLanguage: "en",
   url: absoluteUrl(`/blog/${post.slug}`),
@@ -78,7 +87,9 @@ export const blogPostingSchema = (post: {
     "@type": "WebPage",
     "@id": absoluteUrl(`/blog/${post.slug}`),
   },
-  author: { "@id": personId },
+  author: post.author
+    ? { "@type": "Person", name: post.author }
+    : { "@id": personId },
   publisher: { "@id": personId },
 });
 
@@ -94,7 +105,7 @@ export const projectSchema = (project: {
   name: project.title,
   description: project.description,
   url: absoluteUrl(`/work/${project.slug}`),
-  ...(project.year ? { dateCreated: project.year } : {}),
+  ...(project.year ? { dateCreated: project.year.slice(0, 4) } : {}),
   keywords: project.skills.join(", "),
   inLanguage: "en",
   creator: { "@id": personId },
@@ -107,7 +118,7 @@ export const videoGameSchema = (game: {
   engine: string;
   platforms: string[];
   genre: string;
-  year: string;
+  year?: string;
   cover: { src: string };
 }) => ({
   "@context": "https://schema.org",

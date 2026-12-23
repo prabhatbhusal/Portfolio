@@ -93,10 +93,10 @@ const Hero = async () => {
 
             <StaggerItem className="mt-2 flex flex-wrap items-center justify-center gap-3">
               <Link
-                href="/games"
+                href="/work/rcaas-studio-platform"
                 className="btn-solid group inline-flex h-13 items-center gap-2.5 rounded-full px-7 text-[15px] font-semibold"
               >
-                Play my games
+                Explore my work
                 <ArrowRight
                   size={17}
                   strokeWidth={2.5}
@@ -120,7 +120,7 @@ const Hero = async () => {
         />
 
         <div className="absolute inset-x-0 bottom-10 flex justify-center">
-          <ScrollCue to="#statement" href="#statement" />
+          <ScrollCue to="#now" href="#now" />
         </div>
       </section>
 

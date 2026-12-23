@@ -49,7 +49,7 @@ const Statement = () => {
   const clipPath = useMotionTemplate`inset(${insetY}% ${insetX}% round ${radius}px)`;
 
   return (
-    <section id="statement" data-label="Intro" ref={ref} className="relative h-[220svh]">
+    <section id="statement" data-label="Approach" ref={ref} className="relative h-[150svh]">
       <div className="sticky top-0 h-svh overflow-hidden">
         <motion.div
           style={{ clipPath }}

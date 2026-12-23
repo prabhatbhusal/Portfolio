@@ -40,9 +40,9 @@ const Now = () => (
   <section id="now" data-label="Now" className="rail py-16 md:py-24">
     <Reveal className="flex flex-col items-start gap-6 md:flex-row md:items-end md:justify-between">
       <div className="flex flex-col items-start gap-5">
-        <p className="eyebrow">right now</p>
+        <p className="eyebrow">featured work</p>
         <h2 className="display pixel-end max-w-3xl text-4xl font-extrabold leading-[1.05] text-ink md:text-5xl">
-          What I am building
+          From real places to browser tours
         </h2>
       </div>
       <a
@@ -91,6 +91,13 @@ const Now = () => (
           can walk, fly or orbit through in a browser — authored in a private
           studio, published with enquiries and bookings built in.
         </p>
+        <div className="mt-6 border-l-2 border-brand pl-4">
+          <p className="eyebrow">my contribution</p>
+          <p className="mt-2 text-[14px] leading-relaxed text-ink-soft">
+            I develop the authoring studio, browser viewer and API: the tools
+            for editing a capture, exploring it online, and publishing a tour.
+          </p>
+        </div>
 
         {/* the run, start to finish */}
         <ol className="mt-8 flex flex-wrap items-center gap-y-3 text-[11px] uppercase tracking-[0.16em]">

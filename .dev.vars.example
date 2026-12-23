@@ -1,0 +1,4 @@
+# Copy to .dev.vars for local Cloudflare preview. Never commit real values.
+RESEND_API_KEY=
+CONTACT_FROM=
+CONTACT_TO=

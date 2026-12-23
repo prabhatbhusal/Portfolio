@@ -16,6 +16,9 @@ interface GameCardProps {
 
 const Meta = ({ game }: { game: GameItem }) => (
   <div className="flex flex-wrap items-center gap-2">
+    {game.mediaKind === "concept" && (
+      <span className="chip rounded-full px-2.5 py-0.5 text-[11px]">Concept artwork</span>
+    )}
     <span className="chip rounded-full px-2.5 py-0.5 mono text-[10px] uppercase tracking-wider">
       {game.engine}
     </span>
@@ -74,7 +77,7 @@ const GameCard = ({ game, layout = "split", priority = false }: GameCardProps) =
           </p>
 
           <span className="mt-auto inline-flex items-center gap-2 pt-2 text-[13px] font-semibold text-ink">
-            open the build
+            explore the project
             <ArrowUpRight
               size={15}
               strokeWidth={2.5}

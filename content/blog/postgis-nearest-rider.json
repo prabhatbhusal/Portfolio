@@ -1,4 +1,6 @@
 {
+  "status": "published",
+  "category": "Geomatics and GIS",
   "slug": "postgis-nearest-rider",
   "archived": true,
   "title": "Finding the nearest rider without melting the database",

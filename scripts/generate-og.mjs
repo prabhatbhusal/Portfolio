@@ -7,9 +7,9 @@ import { createElement as h } from "react";
 import { ImageResponse } from "next/og.js";
 
 const NAME = "Prabhat Bhusal";
-const ROLE = "Game & VR Developer, 3D Artist";
+const ROLE = "Full-Stack Developer & Game/VR Developer";
 const DOMAIN = "prabhatbhusal.com.np";
-const STACK = ["Unity", "Unreal Engine 5", "Blender", "VR", "LiDAR", "Gaussian splats"];
+const STACK = ["Next.js", "Django", "Unity", "Blender", "GIS", "LiDAR"];
 
 const row = (children, style) =>
   h("div", { style: { display: "flex", ...style } }, ...children);
@@ -31,7 +31,7 @@ const card = h(
   row(
     [
       h("div", {
-        style: { width: 14, height: 14, borderRadius: 999, background: "#e02020" },
+        style: { width: 14, height: 14, borderRadius: 999, background: "#c1f654" },
       }),
       h(
         "div",
@@ -48,7 +48,7 @@ const card = h(
         { style: { fontSize: 88, fontWeight: 800, letterSpacing: -2, color: "#f2f0eb" } },
         NAME,
       ),
-      h("div", { style: { fontSize: 40, color: "#e02020" } }, ROLE),
+      h("div", { style: { fontSize: 40, color: "#c1f654" } }, ROLE),
     ],
     { flexDirection: "column", gap: 24 },
   ),

@@ -10,9 +10,17 @@ type PageMeta = {
   path: string;
   type?: "website" | "article" | "profile";
   publishedTime?: string;
+  modifiedTime?: string;
+  author?: string;
   tags?: string[];
   /* a page with art of its own shares that instead of the site-wide card */
-  image?: { url: string; type?: string; width: number; height: number; alt: string };
+  image?: {
+    url: string;
+    type?: string;
+    width: number;
+    height: number;
+    alt: string;
+  };
 };
 
 /** the per-page half of the metadata: canonical, og and twitter in one place */
@@ -22,6 +30,8 @@ export const pageMetadata = ({
   path,
   type = "website",
   publishedTime,
+  modifiedTime,
+  author,
   tags,
   image = ogImage,
 }: PageMeta): Metadata => {
@@ -40,7 +50,12 @@ export const pageMetadata = ({
       locale: siteLocale,
       images: [image],
       ...(type === "article" && publishedTime
-        ? { publishedTime, modifiedTime: publishedTime, authors: [siteName], tags }
+        ? {
+            publishedTime,
+            modifiedTime: modifiedTime ?? publishedTime,
+            authors: [author ?? siteName],
+            tags,
+          }
         : {}),
     },
     twitter: {

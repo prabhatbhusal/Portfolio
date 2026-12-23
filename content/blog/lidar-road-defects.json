@@ -1,4 +1,6 @@
 {
+  "status": "published",
+  "category": "Geomatics and GIS",
   "slug": "lidar-road-defects",
   "title": "What LiDAR taught me about road defects",
   "excerpt": "My undergraduate thesis put point clouds and YOLOv8 in the same pipeline. Most of the work was not the model.",
@@ -19,7 +21,7 @@
     },
     {
       "type": "p",
-      "text": "Training took 2.34 hours across 754,391 points and landed at a PSNR of 24.31. Respectable for an undergraduate project, and much less interesting than the fact that the output exports cleanly as GIS layers."
+      "text": "The output exports as GIS layers."
     },
     {
       "type": "p",

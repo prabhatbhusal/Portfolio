@@ -14,6 +14,7 @@ const sitemap = async (): Promise<MetadataRoute.Sitemap> => {
       { path: "/", changeFrequency: "monthly", priority: 1 },
       { path: "/work", changeFrequency: "monthly", priority: 0.9 },
       { path: "/games", changeFrequency: "monthly", priority: 0.8 },
+      { path: "/about", changeFrequency: "monthly", priority: 0.8 },
       { path: "/skills", changeFrequency: "yearly", priority: 0.7 },
       { path: "/blog", changeFrequency: "weekly", priority: 0.8 },
       { path: "/gallery", changeFrequency: "monthly", priority: 0.5 },
@@ -25,12 +26,14 @@ const sitemap = async (): Promise<MetadataRoute.Sitemap> => {
     lastModified: buildDate,
   }));
 
-  const workRoutes: MetadataRoute.Sitemap = (await getProjects()).map((project) => ({
-    url: absoluteUrl(`/work/${project.slug}`),
-    lastModified: buildDate,
-    changeFrequency: "yearly",
-    priority: 0.7,
-  }));
+  const workRoutes: MetadataRoute.Sitemap = (await getProjects()).map(
+    (project) => ({
+      url: absoluteUrl(`/work/${project.slug}`),
+      lastModified: buildDate,
+      changeFrequency: "yearly",
+      priority: 0.7,
+    }),
+  );
 
   const gameRoutes: MetadataRoute.Sitemap = (await getGames()).map((game) => ({
     url: absoluteUrl(`/games/${game.slug}`),
@@ -42,7 +45,7 @@ const sitemap = async (): Promise<MetadataRoute.Sitemap> => {
   // posts carry a real publish date, so use it instead of the build stamp
   const blogRoutes: MetadataRoute.Sitemap = (await getPosts()).map((post) => ({
     url: absoluteUrl(`/blog/${post.slug}`),
-    lastModified: new Date(post.date),
+    lastModified: new Date(post.updated ?? post.date),
     changeFrequency: "yearly",
     priority: 0.6,
   }));

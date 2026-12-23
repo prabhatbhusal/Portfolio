@@ -57,7 +57,7 @@ const chapters: {
     side: "bottom",
     label: "ship it",
     title: "Then it ships.",
-    body: "Builds you can download and play, props you can spin on Sketchfab, and the site you are on, rendered live in three.js.",
+    body: "Game prototypes in development, props you can spin on Sketchfab, and browser tours built from captured places.",
   },
 ];
 
@@ -119,7 +119,7 @@ const Chapter = ({ progress, index }: { progress: MotionValue<number>; index: nu
             href="/games"
             className="btn-solid group inline-flex h-12 items-center gap-2.5 rounded-full px-6 text-[15px] font-semibold"
           >
-            Play the games
+            Explore the games
             <ArrowRight size={17} strokeWidth={2.5} className="transition-transform duration-300 group-hover:translate-x-1" />
           </Link>
           <Link
@@ -149,7 +149,7 @@ const Build = () => {
   const percent = useTransform(scrollYProgress, (v) => `${String(Math.round(v * 100)).padStart(3, "0")}%`);
 
   return (
-    <section id="build" ref={ref} aria-label="Inside a build" className="relative h-[520svh] bg-[#050505]">
+    <section id="build" ref={ref} aria-label="Inside a build" className="relative h-[300svh] bg-[#050505]">
       <div className="sticky top-0 h-svh overflow-hidden">
         <div
           aria-hidden="true"

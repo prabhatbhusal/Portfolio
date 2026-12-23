@@ -1,44 +1,57 @@
-import React from "react";
-import type { Metadata } from "next";
-
-import PagesBanner from "@/components/props/PagesBanner";
-import Projects from "@/components/landing/Projects";
-import WorkRow from "@/components/props/WorkRow";
-import { getAllProjects } from "@/lib/content";
+import Link from "@/components/StaticLink";
+import { Head, Projects, Section } from "@/components/Collection";
+import { getAllProjects, getProjects } from "@/lib/content";
+import { slugify } from "@/lib/blog/format";
 import { pageMetadata } from "@/lib/seo/metadata";
-
-export const metadata: Metadata = pageMetadata({
-  title: "Work",
-  description: "VR, 3D modelling and LiDAR work by Prabhat Bhusal.",
+export const metadata = pageMetadata({
+  title: "Projects",
+  description:
+    "Full-stack software, GIS, reality capture, research and Blender projects by Prabhat Bhusal.",
   path: "/work",
 });
-
-const Page = async () => {
-  const archived = (await getAllProjects()).filter((project) => project.archived);
-
+export default async function Work() {
+  const all = await getProjects();
+  const archive = (await getAllProjects()).filter((p) => p.archived);
+  const categories = Array.from(new Set(all.flatMap((p) => p.categories)));
   return (
     <main>
-      <PagesBanner title="Work" desc="VR, 3D models and LiDAR work." />
-      <Projects />
-
-      {/* the web and spatial work from before the move to games and 3d:
-          still linked, folded away by default */}
-      {archived.length > 0 && (
-        <details className="rail pb-14 md:pb-20">
-          <summary className="mono w-fit cursor-pointer text-[11px] uppercase tracking-[0.16em] text-ink-faint transition-colors duration-300 hover:text-ink">
-            [ earlier web and spatial work ]
-          </summary>
-
-          <div className="mt-8 flex flex-col">
-            {archived.map((item) => (
-              <WorkRow key={item.id} item={item} detailed={false} />
-            ))}
-            <div className="hairline" />
+      <Head title="Projects">
+        <nav className="actions" aria-label="Project categories">
+          {categories.map((c) => (
+            <a className="accent" key={c} href={"#" + slugify(c)}>
+              {c}
+            </a>
+          ))}
+          <Link className="accent" href="/games">
+            Games ↗
+          </Link>
+        </nav>
+      </Head>
+      {categories.map((c) => (
+        <Section title={c} key={c} id={slugify(c)}>
+          {c === "Reality capture & GIS" && (
+            <p className="lead">
+              From phone LiDAR to interactive digital twins, geomatics connects
+              the measurements I collect to the places people explore on screen.
+            </p>
+          )}
+          <Projects items={all.filter((p) => p.categories[0] === c)} />
+          <div className="actions">
+            {all
+              .filter((p) => p.categories.slice(1).includes(c))
+              .map((p) => (
+                <Link key={p.slug} className="accent" href={"/work/" + p.slug}>
+                  {p.title} ↗
+                </Link>
+              ))}
           </div>
-        </details>
+        </Section>
+      ))}
+      {archive.length > 0 && (
+        <Section title="Archive">
+          <Projects items={archive} />
+        </Section>
       )}
     </main>
   );
-};
-
-export default Page;
+}

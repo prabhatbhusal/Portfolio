@@ -2,90 +2,77 @@
   {
     "slug": "ridge-runner",
     "title": "Ridge Runner",
-    "tagline": "A traversal game built on real terrain data",
-    "description": "A first-person traversal game where the level is a heightmap. Ridge lines are generated from DEM tiles, then carved into something you can actually run along — the survey work I do by day, turned into a playground.",
+    "tagline": "Traversal on real terrain",
+    "description": "A Unity traversal prototype exploring how elevation data can shape a playable landscape.",
     "engine": "Unity",
     "platforms": [
       "PC (Windows)"
     ],
     "genre": "Traversal / arcade",
-    "year": "2025",
-    "role": "Solo — design, gameplay and tools",
+    "role": "Design and gameplay prototyping",
     "status": "prototype",
     "featured": true,
     "cover": {
       "src": "/games/ridge-runner-cover.png",
-      "alt": "Ridge Runner cover art",
+      "alt": "Ridge Runner concept cover artwork",
       "width": 1600,
       "height": 900
     },
     "shots": [
       {
         "src": "/games/ridge-runner-shot.png",
-        "alt": "Ridge Runner in-game view of the generated ridge line",
+        "alt": "Ridge Runner concept illustration",
         "width": 1600,
         "height": 900,
-        "caption": "Terrain streamed in from DEM tiles, no hand-placed geometry."
+        "caption": "Concept illustration"
       }
     ],
-    "features": [
-      "Heightmaps imported straight from DEM tiles, so the ridge you run is a real one.",
-      "Momentum-based movement — speed is kept or lost by how you take a slope, not by a boost button.",
-      "Chunked terrain streaming, so the view distance does not cost a frame budget.",
-      "An in-editor tool that turns a GeoTIFF into a playable mesh in one pass."
-    ],
+    "features": [],
     "tech": [
       "Unity",
-      "C#",
-      "URP",
-      "GDAL",
-      "ScriptableObjects"
+      "C#"
     ],
     "download": null,
-    "source": null
+    "source": null,
+    "mediaKind": "concept",
+    "notes": "The design explores how the slope of a ridge can guide movement."
   },
   {
     "slug": "signal-depth",
     "title": "Signal Depth",
-    "tagline": "A flooded survey station, one working instrument",
-    "description": "An exploration game set in a survey station that is half underwater. You carry one working instrument and read the building through it — depth, signal, and whatever the last crew left behind.",
+    "tagline": "Atmospheric exploration",
+    "description": "An atmospheric exploration project in Unreal Engine.",
     "engine": "Unreal Engine",
     "platforms": [
       "PC (Windows)"
     ],
     "genre": "Exploration / atmospheric",
-    "year": "2024",
-    "role": "Design, blueprints and level layout",
+    "role": "Level design and Blueprints",
     "status": "in development",
     "cover": {
       "src": "/games/signal-depth-cover.png",
-      "alt": "Signal Depth cover art",
+      "alt": "Signal Depth concept cover artwork",
       "width": 1600,
       "height": 900
     },
     "shots": [
       {
         "src": "/games/signal-depth-shot.png",
-        "alt": "Signal Depth in-game view of the instrument overlay",
+        "alt": "Signal Depth concept illustration",
         "width": 1600,
         "height": 900,
-        "caption": "The instrument is the whole HUD — there is nothing else on screen."
+        "caption": "Concept illustration"
       }
     ],
-    "features": [
-      "One diegetic instrument instead of a HUD, so every reading costs you a look.",
-      "Water volumes that change how sound carries, which is how you find the way out.",
-      "Level built as a loop, so the station teaches its own layout without a map.",
-      "Lighting passes done in Lumen, tuned for a room lit by one working lamp."
-    ],
+    "features": [],
     "tech": [
-      "Unreal Engine 5",
+      "Unreal Engine",
       "Blueprints",
-      "C++",
-      "Lumen",
-      "MetaSounds"
+      "C++"
     ],
     "download": null,
-    "source": null
+    "source": null,
+    "mediaKind": "concept",
+    "notes": "The focus is on level layout and navigation."
   }
 ]

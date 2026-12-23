@@ -53,19 +53,31 @@ export interface GalleryItem {
 }
 
 export interface WorkProject {
-  id: number
-  slug: string
-  year?: string
-  role?: string
-  highlights?: string[]
-  stack: string
-  sector: string
-  badge: string
-  featured: boolean
-  title: string
-  description: string
-  skills: string[]
-  github: string | null
+  status: string;
+  categories: string[];
+  objective?: string;
+  approach?: string;
+  challenge?: string;
+  solution?: string;
+  result?: string;
+  lessons?: string;
+  future?: string;
+  shots?: GameShot[];
+  captions?: string;
+  video?: string;
+  id: number;
+  slug: string;
+  year?: string;
+  role?: string;
+  highlights?: string[];
+  stack: string;
+  sector: string;
+  badge: string;
+  featured: boolean;
+  title: string;
+  description: string;
+  skills: string[];
+  github: string | null;
   live: string | null;
   /* optional — shown in the navbar's work panel and on the detail page */
   cover?: GameShot;
@@ -121,13 +133,19 @@ export interface GameItem {
   engine: "Unity" | "Unreal Engine";
   platforms: string[];
   genre: string;
-  year: string;
+  year?: string;
   role: string;
-  /* released | in development | prototype — shown as a chip */
-  status: string;
+  status:
+    "concept" | "prototype" | "in development" | "playable demo" | "released";
+  notes?: string;
+  video?: string;
+  captions?: string;
+  itch?: string;
+  steam?: string;
   featured?: boolean;
   cover: GameShot;
   shots: GameShot[];
+  mediaKind?: "concept" | "gameplay";
   /* what is actually built, one line each */
   features: string[];
   tech: string[];

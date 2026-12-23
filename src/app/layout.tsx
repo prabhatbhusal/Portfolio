@@ -1,18 +1,9 @@
 import type { Metadata, Viewport } from "next";
-
 import "./globals.css";
-import { cn } from "@/lib/utils";
-import Footer from "@/components/ui/Footer";
+import localFont from "next/font/local";
 import Navbar from "@/components/ui/Navbar";
-import ScrollRail from "@/components/ui/ScrollRail";
-import Loader from "@/components/ui/Loader";
-import MotionProvider from "@/components/motion/MotionProvider";
-import Cursor from "@/components/motion/Cursor";
-import { Geist, Geist_Mono } from "next/font/google";
+import Footer from "@/components/ui/Footer";
 import JsonLd from "@/components/seo/JsonLd";
-import type { NavItem } from "@/@types/navbar.types";
-import { formatDate } from "@/lib/blog/format";
-import { getGames, getModels, getPosts, getProjects } from "@/lib/content";
 import { personSchema, websiteSchema } from "@/lib/seo/schema";
 import {
   author,
@@ -24,129 +15,13 @@ import {
   siteTitle,
   siteUrl,
 } from "@/lib/seo/site";
-
-const geist = Geist({
-  subsets: ["latin"],
-  variable: "--font-geist",
+const geist = localFont({
+  src: "./geist.woff2",
+  weight: "100 900",
+  display: "swap",
 });
-
-const geistMono = Geist_Mono({
-  subsets: ["latin"],
-  variable: "--font-geist-mono",
-});
-
-// runs before paint so the saved theme is applied without a flash.
-// dark unless the reader picked light — the reference design is dark-first
-const themeScript = `
-(function(){
-  try {
-    var t = localStorage.getItem('theme') || 'dark';
-    if (t === 'dark') document.documentElement.classList.add('dark');
-    document.documentElement.classList.add('js');
-    document.documentElement.style.colorScheme = t;
-    // the boot screen plays once per visit
-    if (sessionStorage.getItem('booted')) document.documentElement.classList.add('booted');
-  } catch (e) {}
-})();
-`;
-
-/* the four panels of the navbar, filled from whatever is live */
-async function navLinks(): Promise<NavItem[]> {
-  const [projects, games, models, posts] = await Promise.all([getProjects(), getGames(), getModels(), getPosts()]);
-  const featured = projects.find((p) => p.featured && p.cover) ?? projects.find((p) => p.featured);
-  const featuredGame = games.find((g) => g.featured) ?? games[0];
-  const latest = posts[0];
-
-  return [
-    {
-      title: "Games",
-      url: "/games",
-      more: "Every build",
-      // the games, then the props modelled for them
-      children: [
-        ...games.map((g) => ({
-          title: g.title,
-          description: g.tagline,
-          url: `/games/${g.slug}`,
-          thumb: g.cover.src,
-          tags: [g.engine, g.status],
-        })),
-        ...models.map((m) => ({
-          title: m.title,
-          description: [m.sector, m.year].filter(Boolean).join(" · "),
-          url: `/work/${m.slug}`,
-          thumb: m.cover?.src,
-          tile: m.title.split(/\s+/).slice(0, 2).map((word) => word[0]).join("").toUpperCase(),
-          tags: [...m.skills.slice(0, 1), m.badge],
-        })),
-      ].slice(0, 6),
-      feature: featuredGame && {
-        eyebrow: "Play it",
-        title: featuredGame.tagline,
-        cta: `Open ${featuredGame.title}`,
-        url: `/games/${featuredGame.slug}`,
-        image: featuredGame.cover.src,
-      },
-    },
-    {
-      title: "Work",
-      url: "/work",
-      more: "See every project",
-      children: projects.slice(0, 6).map((p) => ({
-        title: p.title,
-        description: [p.sector, p.year].filter(Boolean).join(" · "),
-        url: `/work/${p.slug}`,
-        // initials, not a running number
-        tile: p.title.split(/\s+/).slice(0, 2).map((word) => word[0]).join("").toUpperCase(),
-        tags: p.skills.slice(0, 2),
-      })),
-      feature: featured && {
-        eyebrow: "Featured build",
-        title: featured.title,
-        cta: "See how it was built",
-        url: `/work/${featured.slug}`,
-        image: featured.cover?.src,
-      },
-    },
-    {
-      title: "Blog",
-      url: "/blog",
-      more: "All writing",
-      children: posts.slice(0, 6).map((post) => ({
-        title: post.title,
-        description: post.excerpt,
-        url: `/blog/${post.slug}`,
-        tile: formatDate(post.date).split(" ").slice(0, 2).join(" "),
-      })),
-      feature: latest && {
-        eyebrow: "Latest note",
-        title: latest.title,
-        cta: "Read it",
-        url: `/blog/${latest.slug}`,
-        image: latest.cover?.src,
-      },
-    },
-    {
-      title: "About",
-      url: "/skills",
-      children: [
-        { title: "Skills", description: "Unlocked by shipping, not by rating", url: "/skills", icon: "layers" },
-        { title: "Now", description: "VR and the RCAAS.tech studio", url: "/#now", icon: "live" },
-        { title: "About me", description: "Where games, 3D and real places meet", url: "/#about", icon: "user" },
-        { title: "Gallery", description: "Scenes from the field", url: "/gallery", icon: "image" },
-        { title: "FAQ", description: "Quick answers", url: "/#faq", icon: "help" },
-        { title: "Contact", description: "Tell me what you are building", url: "/contact", icon: "mail" },
-      ],
-      feature: {
-        eyebrow: "Open for work",
-        title: "Games, and the tools and web behind them — let's build one.",
-        cta: "Start a conversation",
-        url: "/contact",
-      },
-    },
-  ];
-}
-
+const themeScript =
+  "try { if ((localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'))==='dark') document.documentElement.classList.add('dark') } catch {}";
 export const metadata: Metadata = {
   // makes every relative url below (og images, canonicals) resolve absolutely
   metadataBase: new URL(siteUrl),
@@ -201,51 +76,33 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#fafafa" },
-    { media: "(prefers-color-scheme: dark)", color: "#080808" },
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#101111" },
   ],
   colorScheme: "light dark",
 };
 
-export default async function RootLayout({
+export default function RootLayout({
   children,
-}: Readonly<{
+}: {
   children: React.ReactNode;
-}>) {
+}) {
   return (
-    <html
-      lang="en"
-      suppressHydrationWarning
-      className={cn(
-        "h-full w-full antialiased",
-        geist.variable,
-        geistMono.variable
-      )}
-    >
+    <html lang="en" suppressHydrationWarning className={geist.className}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
-        {/* motion renders its start state inline, so without javascript
-            these elements would never be revealed */}
-        <noscript>
-          <style>{`[data-motion]{opacity:1!important;transform:none!important}`}</style>
-        </noscript>
       </head>
-      <body id="top" className="w-full overflow-x-hidden">
-        {/* structured data: who runs this site, and what the site is */}
+      <body id="top">
         <JsonLd data={personSchema} />
         <JsonLd data={websiteSchema} />
-
-        <Loader />
-        <MotionProvider>
-          <Cursor />
-          <Navbar links={await navLinks()} />
-          <ScrollRail />
-          {/* the bar floats; this keeps page content clear of it. the home
-              hero pulls itself back up underneath to run full-bleed */}
-          <div aria-hidden="true" className="h-(--nav-h)" />
+        <a className="skip" href="#content">
+          Skip to content
+        </a>
+        <Navbar />
+        <div id="content" tabIndex={-1}>
           {children}
-          <Footer />
-        </MotionProvider>
+        </div>
+        <Footer />
       </body>
     </html>
   );

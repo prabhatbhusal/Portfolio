@@ -1,27 +1,19 @@
-import React from "react";
-import type { Metadata } from "next";
-
-import PagesBanner from "@/components/props/PagesBanner";
-import Skills from "@/components/landing/Skills";
+import { Head, Section } from "@/components/Collection";
+import { Capabilities } from "@/components/Profile";
 import { pageMetadata } from "@/lib/seo/metadata";
-
-export const metadata: Metadata = pageMetadata({
+export const metadata = pageMetadata({
   title: "Skills",
   description:
-    "Game development, 3D modelling and LiDAR — the tools Prabhat Bhusal builds with, each one unlocked by something that shipped.",
+    "Development tools and skills across web, games, real-time 3D and geomatics.",
   path: "/skills",
 });
-
-const Page = () => {
+export default function Skills() {
   return (
     <main>
-      <PagesBanner
-        title="Skills"
-        desc="Technologies, tools and areas of expertise — grouped by where they sit in the stack."
-      />
-      <Skills heading={false} />
+      <Head title="Skills" />
+      <Section title="Practice and tools" href="/work" label="See projects">
+        <Capabilities />
+      </Section>
     </main>
   );
-};
-
-export default Page;
+}

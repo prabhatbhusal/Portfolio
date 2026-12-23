@@ -539,7 +539,7 @@ export const deriveUnlocks = (projects: WorkProject[], games: GameItem[]): Skill
         found[tool] = {
           name: tool,
           area: SKILL_AREA[tool] ?? "other",
-          year: source.year,
+          year: source.year ?? '',
           project: source.title,
           href: source.href,
           uses: 1,

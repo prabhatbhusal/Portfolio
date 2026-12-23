@@ -4,10 +4,11 @@ export const siteUrl = "https://www.prabhatbhusal.com.np";
 
 export const siteName = "Prabhat Bhusal";
 
-export const siteTitle = "Prabhat Bhusal | Game & VR Developer, 3D Artist";
+export const siteTitle =
+  "Prabhat Bhusal | Full-Stack Developer & Game/VR Developer";
 
 export const siteDescription =
-  "Portfolio of Prabhat Bhusal — game and VR developer and 3D artist in Kathmandu: gameplay systems in Unity and Unreal Engine, props modelled in Blender, and LiDAR-captured places turned into Gaussian-splat tours at RCAAS.tech.";
+  "Prabhat Bhusal builds full-stack web applications, games, VR experiences and geospatial tools in Kathmandu, Nepal. Explore his projects and technical writing.";
 
 export const siteLocale = "en_US";
 
@@ -17,12 +18,12 @@ export const ogImage = {
   type: "image/png",
   width: 1200,
   height: 630,
-  alt: "Prabhat Bhusal — Game & VR Developer, 3D Artist",
+  alt: "Prabhat Bhusal — Full-Stack Developer & Game/VR Developer",
 };
 
 export const author = {
   name: "Prabhat Bhusal",
-  jobTitle: "Game & VR Developer, 3D Artist",
+  jobTitle: "Full-Stack Developer & Game/VR Developer",
   email: "prabhatbhusal777@gmail.com",
   location: "Kathmandu, Nepal",
   // profiles google uses to tie the site to a real person
@@ -36,6 +37,9 @@ export const author = {
 
 export const siteKeywords = [
   "Prabhat Bhusal",
+  "full-stack developer",
+  "PostGIS",
+  "GIS",
   "game developer",
   "VR developer",
   "3D artist",
