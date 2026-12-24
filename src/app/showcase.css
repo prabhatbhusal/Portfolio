@@ -1,0 +1,311 @@
+.bar .identity {
+  display: flex;
+  align-items: center;
+}
+.bar .identity svg {
+  margin-right: 9px;
+}
+.bar .btn {
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--ink);
+}
+.bar .btn svg,
+.role {
+  color: var(--accent);
+}
+.bar .btn:hover {
+  border-color: var(--accent);
+}
+.primary:hover,
+.btn-solid:hover {
+  background: color-mix(in srgb, var(--accent) 70%, var(--ink));
+}
+.hero {
+  position: relative;
+  isolation: isolate;
+}
+.hero:before,
+.gameIntro:before {
+  content: "";
+  position: absolute;
+  inset: 0 -12%;
+  pointer-events: none;
+  z-index: -1;
+  background:
+    linear-gradient(90deg, var(--line) 1px, transparent 1px) center / 64px 64px,
+    linear-gradient(var(--line) 1px, transparent 1px) center / 64px 64px,
+    radial-gradient(
+      ellipse at 75% 68%,
+      color-mix(in srgb, var(--violet) 27%, transparent),
+      transparent 44%
+    );
+  opacity: 0.48;
+  mask-image: linear-gradient(100deg, transparent 22%, #000 80%);
+}
+.hero .portrait:before {
+  inset: -19% -83%;
+  background: linear-gradient(130deg, var(--accent) 30%, var(--violet) 85%);
+  mask: url("/gallery/contours.svg") center/contain no-repeat;
+  transform: rotate(-18deg);
+  opacity: 0.56;
+}
+.hero .portrait:after {
+  inset: -3%;
+  opacity: 0.8;
+  transform: none;
+  mask: none;
+  background:
+    linear-gradient(var(--accent), var(--accent)) left top/32px 2px,
+    linear-gradient(var(--accent), var(--accent)) left top/2px 32px,
+    linear-gradient(var(--violet), var(--violet)) right bottom/32px 2px,
+    linear-gradient(var(--violet), var(--violet)) right bottom/2px 32px;
+  background-repeat: no-repeat;
+}
+.hero .portraitPrint {
+  clip-path: polygon(0 0, 87% 0, 100% 10%, 100% 100%, 13% 100%, 0 90%);
+  background: #172330;
+}
+.hero .portrait img {
+  border-radius: 0;
+  filter: saturate(0.72) contrast(1.07);
+}
+.hero .portraitPrint:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(155deg, #49e5ff20, transparent 50%, #18163360);
+}
+.hero .location {
+  text-transform: uppercase;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+}
+.hero .role {
+  font-weight: 520;
+}
+.hero .social {
+  gap: 18px;
+}
+.hero .social a {
+  color: var(--soft);
+}
+.hero .social a:hover {
+  color: var(--accent);
+}
+@media (min-width: 721px) {
+  .hero {
+    grid-template-rows: auto auto;
+    align-content: center;
+  }
+  .hero .intro h1 {
+    font-size: clamp(44px, 6vw, 92px);
+  }
+  .hero .portrait {
+    width: min(77%, 400px);
+  }
+  .hero .summary {
+    max-width: min(46ch, 95%);
+  }
+  .hero .pitch,
+  .intro {
+    z-index: 1;
+  }
+}
+@media (min-width: 721px) and (max-width: 1140px) {
+  .hero .portrait:before {
+    inset: -15% -55%;
+    opacity: 0.34;
+  }
+}
+@media (max-width: 720px) {
+  .hero .portrait:before {
+    display: block;
+    inset: -6% -60%;
+    transform: none;
+    mask-size: 100% 100%;
+  }
+  .hero .portrait {
+    width: 94%;
+  }
+  .hero .portrait:after {
+    display: block;
+  }
+  .hero .social a {
+    font-size: 14px;
+    gap: 5px;
+  }
+}
+.gameIntro {
+  isolation: isolate;
+  padding-block: clamp(42px, 5vw, 80px);
+}
+.gameIntro:after {
+  background: linear-gradient(120deg, #67e4ef, #b09cff);
+  opacity: 0.76;
+}
+@media (max-width: 720px) {
+  .gameIntro {
+    padding-block: 36px 140px;
+  }
+}
+.gameArchive {
+  padding-top: 32px;
+}
+.gameCount {
+  color: var(--soft);
+  margin-left: auto;
+  font-size: 14px;
+}
+.games {
+  padding-bottom: 0;
+}
+.gameArchive .games {
+  padding-bottom: var(--space);
+}
+.game {
+  padding: 0;
+  border: 0;
+}
+.game figure {
+  margin-bottom: 18px;
+}
+.gameCover:has(span) {
+  position: relative;
+  isolation: isolate;
+  background-color: #101b26;
+  color: #f3f6fb;
+  --rule: #a4dcff0c;
+  --plot: url("/gallery/points.svg");
+  --tint: #93aafe;
+}
+.gameCover[data-pattern="1"] {
+  --plot: url("/gallery/contours.svg");
+  --tint: #5fe6ee;
+}
+.gameCover[data-pattern="2"] {
+  --plot: url("/gallery/plan.svg");
+  --tint: #b69aff;
+}
+.gameCover[data-pattern="3"] {
+  --plot: url("/gallery/mesh.svg");
+  --tint: #76c6ea;
+}
+.gameCover:has(span):before {
+  content: "";
+  position: absolute;
+  inset: -33% -40% -10% 0;
+  mask: var(--plot) center / contain no-repeat;
+  background: var(--tint);
+  transform: rotate(-22deg);
+  opacity: 0.45;
+  z-index: -1;
+}
+.gameCover:has(span):after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(35deg, #080f19 6%, transparent 70%);
+}
+.gameCover span {
+  justify-self: start;
+  align-self: end;
+  margin: 7%;
+  font-size: 10cqw;
+  text-align: left;
+}
+.gameCover i {
+  color: var(--tint);
+}
+.gameCover[data-pattern="2"]:before {
+  transform: rotate(25deg);
+}
+.game .meta {
+  margin-bottom: 6px;
+}
+.game:has(.gameCover span) :is(h2, h3) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.game:has(.gameCover span) :is(p, small) {
+  margin-top: 4px;
+}
+.game small {
+  color: var(--violet);
+}
+.gameArchive .filters {
+  margin-bottom: 32px;
+}
+.games:has(> :nth-child(2):last-child) {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+@media (max-width: 639px) {
+  .games:has(> :nth-child(2):last-child) {
+    grid-template-columns: 1fr;
+  }
+  .gameCount {
+    width: 100%;
+  }
+  .gameArchive .filters {
+    gap: 6px 14px;
+  }
+  .gameArchive .filters button {
+    font-size: 14px;
+  }
+}
+.player {
+  margin-block: 36px;
+  background: var(--panel);
+}
+.player:fullscreen {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  margin: 0;
+}
+.viewport {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16/9;
+  background: #05080d;
+  color: white;
+}
+.player:fullscreen .viewport {
+  aspect-ratio: auto;
+}
+.viewport > div:first-child {
+  position: absolute;
+  inset: 0;
+}
+.viewport iframe {
+  width: 100%;
+  height: 100%;
+}
+.viewport img {
+  object-fit: contain;
+  opacity: 0.62;
+}
+.viewport button,
+.viewport [role="status"] {
+  position: relative;
+}
+.viewport progress {
+  display: block;
+  accent-color: var(--accent);
+}
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  padding: 8px;
+}
+.toolbar small {
+  margin-inline: auto 12px;
+}
+.player [role="alert"] {
+  padding: 16px;
+}

@@ -53,7 +53,25 @@ export interface GameShot {
   caption?: string;
 }
 
+export interface UnityBuild {
+  verified: boolean;
+  base: string;
+  loader: string;
+  framework: string;
+  data: string;
+  code: string;
+  threads?: boolean;
+  streamingAssets?: string;
+}
+
 export interface GameItem {
+  id: number;
+  unityVersion?: string;
+  web?: UnityBuild;
+  controls?: { input: string; action: string }[];
+  technologies?: string[];
+  technicalBreakdown?: string;
+  windowsUrl?: string;
   slug: string;
   title: string;
   description: string;
@@ -62,7 +80,14 @@ export interface GameItem {
   engine: "Unity" | "Unreal Engine";
   programmingLanguage: string;
   projectType: "Independent" | "GameDev.tv";
-  status: "Planned" | "In Development" | "Prototype" | "Playable Demo" | "Completed" | "Released" | "Unconfirmed";
+  status:
+    | "Planned"
+    | "In Development"
+    | "Prototype"
+    | "Playable Demo"
+    | "Completed"
+    | "Released"
+    | "Unconfirmed";
   published: boolean;
   featured: boolean;
   platforms?: string[];
@@ -78,7 +103,7 @@ export interface GameItem {
   technicalChallenges?: string;
   lessonsLearned?: string;
   personalContributions?: string;
-  developmentLogs?: {title: string; href: string}[];
+  developmentLogs?: { title: string; href: string }[];
   githubUrl?: string;
   itchUrl?: string;
   steamUrl?: string;

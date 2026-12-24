@@ -3,6 +3,7 @@ import { join } from "node:path";
 import assert from "node:assert/strict";
 
 import { games } from "../content/games.ts";
+import { unityHeaders } from "./unity-hosting.mjs";
 import sharp from "sharp";
 const read = (f) => readFileSync(f, "utf8");
 const base = "https://" + read("CNAME").trim();
@@ -86,7 +87,7 @@ for (const file of files.filter((f) => /\.(html|txt|js|xml)$/.test(f))) {
 assert(
   !files.some((f) => /phase-7|main_prabhat|editorial\.md|^lab\//i.test(f)),
 );
-for (const file of ["_routes.json", "_headers", "Prabhat_s_Resume.pdf"]) {
+for (const file of ["_routes.json", "Prabhat_s_Resume.pdf"]) {
   assert(existsSync("out/" + file));
   assert(readFileSync("public/" + file).equals(readFileSync("out/" + file)));
 }
@@ -96,6 +97,17 @@ console.log(
   "content pages, local links and assets, metadata, sitemap, headers, CV and excluded content.",
 );
 
+assert.equal(
+  read("out/_headers"),
+  unityHeaders(read("public/_headers"), games),
+);
+for (const project of JSON.parse(read("content/projects.json"))) {
+  const page = read("out/work/" + project.slug + ".html");
+  for (const url of [project.github, project.live, project.artstation].filter(
+    Boolean,
+  ))
+    assert(page.includes(url), project.slug + " missing " + url);
+}
 const manifest = JSON.parse(read("out/manifest.webmanifest"));
 for (const icon of manifest.icons) assert(files.includes(icon.src.slice(1)));
 for (const name of ["favicon.svg", "favicon.ico", "apple-touch-icon.png"]) {
@@ -131,7 +143,16 @@ for (const f of files.filter((f) =>
     f,
   );
 }
-assert(!files.some((f) => f.endsWith(".zip") || f.startsWith("brand/")));
+const downloads = games
+  .filter((g) => g.published && g.windowsUrl)
+  .map((g) => g.windowsUrl);
+assert(
+  !files.some(
+    (f) =>
+      (f.endsWith(".zip") && !downloads.includes("/" + f)) ||
+      f.startsWith("brand/"),
+  ),
+);
 assert(read("out/index.html").includes(base + "/og.png"));
 console.log(
   "Verified branding, icon dimensions, ICO entries, manifest and game publication.",

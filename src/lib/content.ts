@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import projects from "../../content/projects.json";
+import { validateGames, canPlay } from "../../content/registry";
 import { games } from "../../content/games";
 import photos from "../../content/photos.json";
 import { cache } from "react";
@@ -31,6 +32,8 @@ function numbered<T extends { slug: string }>(items: T[]) {
   });
 }
 function gameItem(item: GameItem): GameItem {
+  if (!canPlay(item)) item = { ...item, web: undefined };
+  if (item.status === "Planned") return item;
   const base = "/images/games/" + item.slug;
   const dir = path.join(process.cwd(), "public", base);
   const files = fs.existsSync(dir)
@@ -92,7 +95,7 @@ export const getModels = cache(async () =>
 );
 
 export const getGames = cache(async () =>
-  numbered(games)
+  validateGames(games)
     .filter((g) => g.published || process.env.NODE_ENV === "development")
     .map(gameItem),
 );

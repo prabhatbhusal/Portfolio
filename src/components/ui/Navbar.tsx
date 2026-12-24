@@ -58,6 +58,22 @@ export default function Navbar() {
     >
       <div className="rail bar">
         <Link href="/" className="identity" onClick={() => setOpen(false)}>
+          <svg
+            width="35"
+            height="32"
+            viewBox="0 0 36 32"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M1 21 13 3l7 10-4 6h-5l4-6-2-3-8 11Z"
+              fill="var(--accent)"
+            />
+            <path
+              d="m11 27 12-18 11 18H17l3-4h7l-4-6-7 10Z"
+              fill="currentColor"
+            />
+          </svg>
           Prabhat Bhusal<span>.</span>
         </Link>
         <div className="mobile">

@@ -18,8 +18,9 @@
   --ink: #171717;
   --soft: #5f6265;
   --line: #dedfdb;
-  --action: #191919;
-  --accent: #345d55;
+  --action: #006776;
+  --violet: #6249aa;
+  --accent: #006776;
   --focus: #045e88;
   --ease: cubic-bezier(0.2, 0.72, 0.25, 1);
   --space: clamp(48px, 5.2vw, 80px);
@@ -27,15 +28,16 @@
 }
 .dark {
   color-scheme: dark;
-  --bg: #111214;
-  --alt: #181a1d;
-  --panel: #1e2023;
+  --bg: #0c1016;
+  --alt: #131923;
+  --panel: #19222e;
   --ink: #f3f3f1;
-  --soft: #a8abb0;
-  --line: #303338;
-  --action: #f3f3f1;
-  --accent: #a1c9bd;
-  --focus: #a1c9bd;
+  --soft: #acb8c8;
+  --line: #293341;
+  --action: #67e4ef;
+  --violet: #b09cff;
+  --accent: #67e4ef;
+  --focus: #67e4ef;
 }
 body {
   background: var(--bg);
@@ -248,7 +250,7 @@ figcaption,
 .btn,
 .btn-solid {
   width: fit-content;
-  border-radius: 9px;
+  border-radius: 5px;
   padding: 0 20px;
   min-height: 48px;
   justify-content: center;
@@ -445,7 +447,7 @@ main:has(.hero) {
 }
 figure {
   overflow: hidden;
-  border-radius: 12px;
+  border-radius: 6px;
 }
 figure img {
   width: 100%;
@@ -732,7 +734,7 @@ footer {
 }
 .gameIntro {
   padding: clamp(60px, 7vw, 110px) 0;
-  background: #111618;
+  background: #0e151f;
   color: #fafaf8;
   position: relative;
   overflow: hidden;
@@ -745,7 +747,7 @@ footer {
   top: -16%;
   bottom: -16%;
   mask: url(/gallery/mesh.svg) center/contain no-repeat;
-  background: #a1c9bd;
+  background: #67e4ef;
   opacity: 0.38;
 }
 .gameIntro p {
@@ -977,7 +979,7 @@ th {
     padding: 12px 24px 22px;
     background: var(--panel);
     border: 1px solid var(--line);
-    border-radius: 12px;
+    border-radius: 6px;
     box-shadow: 0 14px 30px #0001;
     gap: 3px;
     opacity: 0;
@@ -1665,7 +1667,7 @@ main:has(.journal) > .rail {
   right: 12px;
   bottom: 12px;
   color: white;
-  background: #111214;
+  background: #0c1016;
   padding: 6px;
   width: 38px;
   height: 38px;
@@ -1776,7 +1778,7 @@ body:has(dialog[open]) {
   align-items: center;
   justify-content: space-between;
   gap: 14px;
-  background: #203d37;
+  background: #203341;
   color: #fafaf8;
   padding: 9px 18px;
   font:
@@ -1789,7 +1791,7 @@ body:has(dialog[open]) {
   text-align: right;
 }
 .dark .drawingLabel {
-  background: #25453f;
+  background: #213341;
 }
 .archive .drawingLabel {
   border-radius: 5px 5px 0 0;
@@ -1903,23 +1905,6 @@ main {
   align-items: center;
   gap: 9px;
 }
-.navlink:before {
-  content: "";
-  width: 6px;
-  height: 6px;
-  border: 1px solid currentColor;
-  border-radius: 50%;
-  transition:
-    transform 0.2s var(--ease),
-    background-color 0.2s,
-    border-radius 0.2s;
-}
-.navlink:is(:hover, :focus-visible, [aria-current]):before {
-  color: var(--accent);
-  background: currentColor;
-  border-radius: 0;
-  transform: rotate(45deg);
-}
 @media (min-width: 1141px) {
   .navlink {
     font:
@@ -1943,53 +1928,6 @@ main {
   .bar:before,
   .bar:after {
     display: none;
-  }
-}
-/* The paint and photo move together inside the stationary survey guides. */
-.hero .portraitPrint {
-  position: relative;
-  isolation: isolate;
-}
-.hero .portraitPrint:before {
-  content: "";
-  position: absolute;
-  inset: -1% -6%;
-  z-index: -1;
-  background: var(--accent);
-  mask: url("/gallery/splash.webp") center/100% 100% no-repeat;
-  transform: rotate(5deg);
-}
-.hero .portraitPrint img {
-  mask: url("/gallery/splash.webp") center/100% 100% no-repeat;
-  border-radius: 0;
-}
-@media (prefers-reduced-motion: no-preference) {
-  .hero .portraitPrint {
-    animation: portraitFloat 4.8s ease-in-out 0.55s;
-  }
-  .hero .portrait:hover .portraitPrint {
-    translate: 0 -5px;
-  }
-  .hero .portraitPrint {
-    transition: translate 0.6s var(--ease);
-  }
-}
-@keyframes portraitFloat {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  35% {
-    transform: translateY(-8px);
-  }
-  75% {
-    transform: translateY(3px);
-  }
-}
-@media (max-width: 720px) {
-  .hero .portraitPrint:before {
-    inset: 0 -2%;
-    transform: rotate(2deg);
   }
 }
 .writing,

@@ -1,7 +1,15 @@
-import { ArrowDown, ArrowUpRight, Download, MapPin, Mail } from "lucide-react";
+import {
+  ArrowDown,
+  ArrowUpRight,
+  Download,
+  Gamepad2,
+  MapPin,
+  Mail,
+} from "lucide-react";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 import { author } from "@/lib/seo/site";
 import { resume, capabilities, experience, education } from "@/lib/profile";
+import Link from "./StaticLink";
 import Terrain from "./Terrain";
 export function CV() {
   return (
@@ -53,11 +61,16 @@ export function Intro() {
         </p>
         <div className="actions">
           <a className="btn primary" href="#work">
-            View selected work <ArrowDown size={17} />
+            View work <ArrowDown size={17} />
           </a>
-          <CV />
+          <Link className="btn outlinebtn" href="/games">
+            <Gamepad2 size={19} /> Explore games
+          </Link>
         </div>
         <div className="social">
+          <a href={resume} download>
+            <Download size={17} /> CV
+          </a>
           {[FaGithub, FaLinkedin].map((Icon, i) => (
             <a href={author.sameAs[i]} key={i}>
               <Icon size={19} />

@@ -15,7 +15,7 @@ const ThemeToggle = ({ className = "" }: { className?: string }) => {
     root.style.colorScheme = next;
     document
       .querySelector("meta[name=theme-color]")
-      ?.setAttribute("content", next === "dark" ? "#111214" : "#fafaf8");
+      ?.setAttribute("content", next === "dark" ? "#0c1016" : "#fafaf8");
 
     try {
       localStorage.setItem("theme", next);

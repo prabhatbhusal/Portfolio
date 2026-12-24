@@ -16,7 +16,7 @@ export function GameCover({
     ? (game.titleImage ?? game.coverImage)
     : (game.coverImage ?? game.titleImage);
   return (
-    <figure className="gameCover">
+    <figure className="gameCover" data-pattern={game.id % 4}>
       {art ? (
         <Image
           src={art.src}
@@ -45,8 +45,8 @@ export function GameGrid({
   const [active, setActive] = useState("All");
   const match = (g: GameItem, key: string) =>
     key === "All" || key === g.dimension || key === g.projectType;
-  const categories = ["All", "2D", "3D", "Independent"].filter((k) =>
-    items.some((g) => match(g, k)),
+  const categories = ["All", "2D", "3D", "Independent", "GameDev.tv"].filter(
+    (k) => items.some((g) => match(g, k)),
   );
   const visible = items.filter((g) => match(g, active));
   return (
@@ -61,10 +61,14 @@ export function GameGrid({
                 aria-pressed={active === k}
                 onClick={() => setActive(k)}
               >
-                {k} Games
+                {k === "All"
+                  ? "All Games"
+                  : k === "GameDev.tv"
+                    ? "Coursework"
+                    : k}
               </button>
             ))}
-            <span className="sr-only" role="status">
+            <span className="gameCount mono" role="status">
               {visible.length} games
             </span>
           </div>
@@ -79,11 +83,13 @@ export function GameGrid({
                 .join(" · ")}
             </div>
             {filters ? <h2>{g.title}</h2> : <h3>{g.title}</h3>}
-            <p>{g.description}</p>
+            {g.status !== "Planned" && <p>{g.description}</p>}
             <small>
               {[
                 g.genre,
-                g.status === "Unconfirmed" ? null : g.status,
+                g.status === "Prototype"
+                  ? "Prototype in development"
+                  : g.status,
                 ...(g.platforms ?? []),
               ]
                 .filter(Boolean)
