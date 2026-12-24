@@ -9,14 +9,14 @@ import {
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 import { author } from "@/lib/seo/site";
 import { resume, capabilities, experience, education } from "@/lib/profile";
-import Link from "./StaticLink";
+import { ButtonLink } from "./ui/Button";
 import Terrain from "./Terrain";
 export function CV() {
   return (
-    <a href={resume} download className="btn outlinebtn">
+    <ButtonLink href={resume} download>
       <Download size={17} />
       Download CV
-    </a>
+    </ButtonLink>
   );
 }
 export function Portrait() {
@@ -32,8 +32,8 @@ export function Portrait() {
           loading="eager"
           src="/gallery/prabhat-800.webp"
           srcSet="/gallery/prabhat-400.webp 400w, /gallery/prabhat-800.webp 800w, /gallery/prabhat-1200.webp 1200w"
-          sizes="(max-width: 720px) 88vw, (max-width: 1200px) 34vw, 408px"
-          alt="Prabhat Bhusal wearing sunglasses and a black jacket in front of an arched doorway"
+          sizes="(max-width: 720px) 88vw, (max-width: 1200px) 42vw, 520px"
+          alt="Prabhat Bhusal wearing sunglasses and a black jacket"
         />
       </div>
     </div>
@@ -60,23 +60,23 @@ export function Intro() {
           into digital environments.
         </p>
         <div className="actions">
-          <a className="btn primary" href="#work">
+          <ButtonLink variant="primary" href="#work">
             View work <ArrowDown size={17} />
-          </a>
-          <Link className="btn outlinebtn" href="/games">
+          </ButtonLink>
+          <ButtonLink variant="secondary" href="/games">
             <Gamepad2 size={19} /> Explore games
-          </Link>
+          </ButtonLink>
         </div>
         <div className="social">
-          <a href={resume} download>
+          <ButtonLink variant="text" href={resume} download>
             <Download size={17} /> CV
-          </a>
+          </ButtonLink>
           {[FaGithub, FaLinkedin].map((Icon, i) => (
-            <a href={author.sameAs[i]} key={i}>
+            <ButtonLink variant="text" href={author.sameAs[i]} key={i}>
               <Icon size={19} />
               {i ? "LinkedIn" : "GitHub"}
               <ArrowUpRight size={14} />
-            </a>
+            </ButtonLink>
           ))}
         </div>
       </div>
@@ -128,13 +128,14 @@ export function Experience({ brief = false }: { brief?: boolean }) {
 }
 export function Reach() {
   return (
-    <a
+    <ButtonLink
+      variant="icon"
       className="iconLink"
       href={"mailto:" + author.email}
       aria-label={"Email Prabhat Bhusal at " + author.email}
       title={author.email}
     >
       <Mail size={23} />
-    </a>
+    </ButtonLink>
   );
 }

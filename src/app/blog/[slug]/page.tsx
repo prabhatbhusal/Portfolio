@@ -1,8 +1,8 @@
 import React from "react";
 import type { Metadata } from "next";
-import Link from "@/components/StaticLink";
+import { ButtonLink } from "@/components/ui/Button";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 
 import PostView from "@/components/blog/PostView";
 import JsonLd from "@/components/seo/JsonLd";
@@ -56,15 +56,28 @@ const Page = async ({ params }: Props) => {
 
   if (!post) notFound();
 
-  // next is always a live post other than this one; from an archived post
-  // (index -1) that is the newest, which leads back into current writing
   const posts = await getPosts();
-  const candidates = posts.filter((p) => p.slug !== slug);
-  const related = candidates.find(
-    (p) =>
-      p.category === post.category || p.tags.some((t) => post.tags.includes(t)),
+  const index = posts.findIndex((item) => item.slug === slug);
+  const previous =
+    index < 0
+      ? posts.at(-1)
+      : posts.length > 1
+        ? posts[(index + 1) % posts.length]
+        : undefined;
+  const next =
+    index < 0
+      ? posts[0]
+      : posts.length > 2
+        ? posts[(index + posts.length - 1) % posts.length]
+        : undefined;
+  const related = posts.find(
+    (item) =>
+      item.slug !== slug &&
+      item !== previous &&
+      item !== next &&
+      (item.category === post.category ||
+        item.tags.some((tag) => post.tags.includes(tag))),
   );
-  const next = related ?? candidates[0];
 
   return (
     <main>
@@ -77,44 +90,45 @@ const Page = async ({ params }: Props) => {
         ])}
       />
 
-      <div className="rail pt-8 md:pt-12">
-        <Link
-          href="/blog"
-          className="group inline-flex items-center gap-2 text-[13px] font-semibold text-ink-soft transition-colors duration-300 hover:text-ink"
-        >
-          <ArrowLeft
-            size={15}
-            strokeWidth={2.5}
-            className="transition-transform duration-300 group-hover:-translate-x-0.5"
-          />
-          all writing
-        </Link>
+      <div className="rail articleBack">
+        <ButtonLink variant="text" href="/blog">
+          <ArrowLeft size={16} /> All writing
+        </ButtonLink>
       </div>
-
       <PostView post={post} />
-
-      {next && (
-        <section className="rail pb-8">
-          <div className="hairline mb-10" />
-
-          <Link
-            href={`/blog/${next.slug}`}
-            className="surface lift group flex flex-col gap-2 rounded-2xl p-6 md:p-8"
-          >
-            <span className="mono text-[10px] uppercase tracking-[0.2em] text-ink-faint">
-              {related ? "Related article" : "Read next"}
-            </span>
-
-            <span className="display flex items-center gap-3 text-xl font-bold text-ink transition-colors duration-300 group-hover:text-brand-ink md:text-2xl">
+      {(previous || next) && (
+        <nav className="rail articleNav" aria-label="Article navigation">
+          {previous && (
+            <ButtonLink
+              variant="text"
+              rel="prev"
+              href={"/blog/" + previous.slug}
+            >
+              <small>
+                <ArrowLeft size={16} /> Previous article
+              </small>
+              {previous.title}
+            </ButtonLink>
+          )}
+          {next && (
+            <ButtonLink variant="text" rel="next" href={"/blog/" + next.slug}>
+              <small>
+                Next article <ArrowRight size={16} />
+              </small>
               {next.title}
-              <ArrowUpRight
-                size={20}
-                strokeWidth={2.5}
-                className="shrink-0 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-              />
-            </span>
-          </Link>
-        </section>
+            </ButtonLink>
+          )}
+          {related && (
+            <ButtonLink
+              variant="text"
+              className="related"
+              href={"/blog/" + related.slug}
+            >
+              <small>Related article</small>
+              {related.title}
+            </ButtonLink>
+          )}
+        </nav>
       )}
     </main>
   );

@@ -5,143 +5,12 @@
 .bar .identity svg {
   margin-right: 9px;
 }
-.bar .btn {
-  background: transparent;
-  border: 1px solid var(--line);
-  color: var(--ink);
-}
-.bar .btn svg,
-.role {
-  color: var(--accent);
-}
-.bar .btn:hover {
-  border-color: var(--accent);
-}
-.primary:hover,
-.btn-solid:hover {
-  background: color-mix(in srgb, var(--accent) 70%, var(--ink));
-}
-.hero {
-  position: relative;
-  isolation: isolate;
-}
-.hero:before,
-.gameIntro:before {
-  content: "";
-  position: absolute;
-  inset: 0 -12%;
-  pointer-events: none;
-  z-index: -1;
-  background:
-    linear-gradient(90deg, var(--line) 1px, transparent 1px) center / 64px 64px,
-    linear-gradient(var(--line) 1px, transparent 1px) center / 64px 64px,
-    radial-gradient(
-      ellipse at 75% 68%,
-      color-mix(in srgb, var(--violet) 27%, transparent),
-      transparent 44%
-    );
-  opacity: 0.48;
-  mask-image: linear-gradient(100deg, transparent 22%, #000 80%);
-}
-.hero .portrait:before {
-  inset: -19% -83%;
-  background: linear-gradient(130deg, var(--accent) 30%, var(--violet) 85%);
-  mask: url("/gallery/contours.svg") center/contain no-repeat;
-  transform: rotate(-18deg);
-  opacity: 0.56;
-}
-.hero .portrait:after {
-  inset: -3%;
-  opacity: 0.8;
-  transform: none;
-  mask: none;
-  background:
-    linear-gradient(var(--accent), var(--accent)) left top/32px 2px,
-    linear-gradient(var(--accent), var(--accent)) left top/2px 32px,
-    linear-gradient(var(--violet), var(--violet)) right bottom/32px 2px,
-    linear-gradient(var(--violet), var(--violet)) right bottom/2px 32px;
-  background-repeat: no-repeat;
-}
-.hero .portraitPrint {
-  clip-path: polygon(0 0, 87% 0, 100% 10%, 100% 100%, 13% 100%, 0 90%);
-  background: #172330;
-}
-.hero .portrait img {
-  border-radius: 0;
-  filter: saturate(0.72) contrast(1.07);
-}
-.hero .portraitPrint:after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(155deg, #49e5ff20, transparent 50%, #18163360);
-}
-.hero .location {
-  text-transform: uppercase;
-  font-size: 12px;
-  letter-spacing: 0.12em;
-}
-.hero .role {
-  font-weight: 520;
-}
-.hero .social {
-  gap: 18px;
-}
-.hero .social a {
-  color: var(--soft);
-}
-.hero .social a:hover {
-  color: var(--accent);
-}
-@media (min-width: 721px) {
-  .hero {
-    grid-template-rows: auto auto;
-    align-content: center;
-  }
-  .hero .intro h1 {
-    font-size: clamp(44px, 6vw, 92px);
-  }
-  .hero .portrait {
-    width: min(77%, 400px);
-  }
-  .hero .summary {
-    max-width: min(46ch, 95%);
-  }
-  .hero .pitch,
-  .intro {
-    z-index: 1;
-  }
-}
-@media (min-width: 721px) and (max-width: 1140px) {
-  .hero .portrait:before {
-    inset: -15% -55%;
-    opacity: 0.34;
-  }
-}
-@media (max-width: 720px) {
-  .hero .portrait:before {
-    display: block;
-    inset: -6% -60%;
-    transform: none;
-    mask-size: 100% 100%;
-  }
-  .hero .portrait {
-    width: 94%;
-  }
-  .hero .portrait:after {
-    display: block;
-  }
-  .hero .social a {
-    font-size: 14px;
-    gap: 5px;
-  }
-}
 .gameIntro {
   isolation: isolate;
   padding-block: clamp(42px, 5vw, 80px);
 }
 .gameIntro:after {
-  background: linear-gradient(120deg, #67e4ef, #b09cff);
+  background: linear-gradient(120deg, #ed9f9f, var(--highlight));
   opacity: 0.76;
 }
 @media (max-width: 720px) {
@@ -173,23 +42,23 @@
 .gameCover:has(span) {
   position: relative;
   isolation: isolate;
-  background-color: #101b26;
-  color: #f3f6fb;
-  --rule: #a4dcff0c;
+  background-color: #171313;
+  color: #f5f5f7;
+  --rule: #ffc5c50b;
   --plot: url("/gallery/points.svg");
-  --tint: #93aafe;
+  --tint: #ca8585;
 }
 .gameCover[data-pattern="1"] {
   --plot: url("/gallery/contours.svg");
-  --tint: #5fe6ee;
+  --tint: #e25a5a;
 }
 .gameCover[data-pattern="2"] {
   --plot: url("/gallery/plan.svg");
-  --tint: #b69aff;
+  --tint: #f2b8ad;
 }
 .gameCover[data-pattern="3"] {
   --plot: url("/gallery/mesh.svg");
-  --tint: #76c6ea;
+  --tint: #c64747;
 }
 .gameCover:has(span):before {
   content: "";
@@ -206,7 +75,7 @@
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(35deg, #080f19 6%, transparent 70%);
+  background: linear-gradient(35deg, #080808 6%, transparent 70%);
 }
 .gameCover span {
   justify-self: start;
@@ -235,7 +104,7 @@
   margin-top: 4px;
 }
 .game small {
-  color: var(--violet);
+  color: var(--soft);
 }
 .gameArchive .filters {
   margin-bottom: 32px;
@@ -271,7 +140,7 @@
   display: grid;
   place-items: center;
   aspect-ratio: 16/9;
-  background: #05080d;
+  background: #080808;
   color: white;
 }
 .player:fullscreen .viewport {

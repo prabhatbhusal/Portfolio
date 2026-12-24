@@ -1,4 +1,5 @@
 "use client";
+import { Button, ButtonLink } from "./Button";
 import { useEffect, useState, useRef } from "react";
 import { usePathname } from "next/navigation";
 import { ArrowUpRight, Download, Menu, X } from "lucide-react";
@@ -30,17 +31,17 @@ export default function Navbar() {
   }, []);
   const tools = (
     <>
-      <a className="resume" href={resume} download>
+      <ButtonLink variant="text" className="resume" href={resume} download>
         <Download size={16} />
         Resume
-      </a>
-      <Link
-        className="btn primary"
+      </ButtonLink>
+      <ButtonLink
+        variant="primary"
         href="/contact"
         aria-current={path === "/contact" ? "page" : undefined}
       >
         Contact <ArrowUpRight size={17} />
-      </Link>
+      </ButtonLink>
     </>
   );
   return (
@@ -67,7 +68,7 @@ export default function Navbar() {
           >
             <path
               d="M1 21 13 3l7 10-4 6h-5l4-6-2-3-8 11Z"
-              fill="var(--accent)"
+              fill="var(--highlight)"
             />
             <path
               d="m11 27 12-18 11 18H17l3-4h7l-4-6-7 10Z"
@@ -78,7 +79,8 @@ export default function Navbar() {
         </Link>
         <div className="mobile">
           <ThemeToggle className="theme" />
-          <button
+          <Button
+            variant="icon"
             ref={trigger}
             aria-label={open ? "Close menu" : "Open menu"}
             className="menu"
@@ -87,7 +89,7 @@ export default function Navbar() {
             onClick={() => setOpen(!open)}
           >
             {open ? <X /> : <Menu />}
-          </button>
+          </Button>
         </div>
         <nav
           id="pages"

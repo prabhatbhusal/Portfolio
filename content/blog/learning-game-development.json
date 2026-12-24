@@ -1,0 +1,52 @@
+{
+  "slug": "learning-game-development",
+  "status": "published",
+  "author": "Prabhat Bhusal",
+  "title": "Learning Game Development: Starting Small and Building Real Games",
+  "category": "Game Development",
+  "date": "2026-12-24",
+  "excerpt": "I want to make a horror game set in Nepal. For now, I’m working out how to start with something small enough to finish.",
+  "tags": [
+    "Unity",
+    "GameDev.tv",
+    "Unreal Engine"
+  ],
+  "blocks": [
+    {
+      "type": "p",
+      "text": "I’ve been interested in game development for quite some time. Coming from a software development background, I thought learning to make games would be relatively straightforward. I already knew how to program. How different could it be?"
+    },
+    {
+      "type": "p",
+      "text": "Take something as simple as moving a character. I can understand the code that moves the character when I press a key. What I find more interesting is what happens when I let go. Should the character stop immediately or take a few more steps? Both versions might work exactly as I intended, but they’ll feel quite different to play."
+    },
+    {
+      "type": "p",
+      "text": "Then there’s level design, lighting and how the player interacts with the environment. I’m still learning how all these things fit together."
+    },
+    {
+      "type": "p",
+      "text": "I started exploring Unreal Engine and Blender because I eventually want to make an atmospheric horror game set in Nepal. I still want to make that game. But I sometimes find Unreal Engine overwhelming, especially when I’m trying to learn several things at once."
+    },
+    {
+      "type": "p",
+      "text": "That’s one reason I’m considering focusing on Unity for now. I already have courses from GameDev.tv covering Unity 2D, Unity 3D and game feel. I think I have enough to get started. I’d like to follow the courses properly and build the projects along the way."
+    },
+    {
+      "type": "p",
+      "text": "One thing I want to try after each project is changing a mechanic on my own. If I change how quickly a character stops, for example, do I also need to change the distance between platforms? I think I’ll understand the decisions in the course better once I’ve tried a few alternatives."
+    },
+    {
+      "type": "p",
+      "text": "I’d like to make these [games playable through my portfolio](/games). A screenshot can show you what a level looks like. It’s much easier to judge how the controls feel if you can try them yourself."
+    },
+    {
+      "type": "p",
+      "text": "Eventually, I’d like to publish my own PC games on itch.io and Steam. My longer-term goal is to start a game development studio in Nepal."
+    },
+    {
+      "type": "p",
+      "text": "For now, I want to learn how to finish a small game, put it in someone else’s hands and see where they get stuck."
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 import { AxeBuilder } from "@axe-core/playwright";
-import { existsSync, mkdirSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync } from "node:fs";
 import assert from "node:assert/strict";
 import { games } from "../content/games.ts";
 import { canPlay } from "../content/registry.ts";
@@ -22,19 +22,48 @@ try {
   });
   page.setDefaultTimeout(5000);
   const visit = (path) => page.goto("http://localhost" + path);
+  const routes = {
+    home: "/",
+    games: "/games",
+    detail: "/games/ridge-runner",
+    work: "/work",
+    studio: "/work/rcaas-studio-platform",
+    contact: "/contact",
+    about: "/about",
+    writing: "/blog",
+    article: "/blog/learning-game-development",
+    ada: "/blog/chatgpt-ada-game-development",
+    missing: "/404.html",
+  };
+  for (const file of readdirSync("out", { recursive: true })) {
+    if (
+      !file.endsWith(".html") ||
+      ["index.html", "_not-found.html", "404.html"].includes(file)
+    )
+      continue;
+    const path = "/" + file.replaceAll("\\", "/").slice(0, -5);
+    if (!Object.values(routes).includes(path)) routes[file] = path;
+  }
   for (const width of [1440, 390, 768, 320, 1024]) {
     await page.setViewportSize({ width, height: width === 390 ? 844 : 900 });
-    for (const [name, path] of Object.entries({
-      home: "/",
-      games: "/games",
-      detail: "/games/ridge-runner",
-      work: "/work",
-      studio: "/work/rcaas-studio-platform",
-      contact: "/contact",
-      about: "/about",
-      writing: "/blog",
-    })) {
+    for (const [name, path] of Object.entries(routes)) {
       await visit(path);
+      if (path.startsWith("/blog/")) {
+        for (const selector of [
+          ".byline time",
+          ".signature img",
+          "a[rel=prev]",
+          "a[rel=next]",
+          'meta[property="og:type"][content=article]',
+          'meta[name="twitter:card"]',
+        ]) {
+          assert.equal(
+            await page.locator(selector).count(),
+            1,
+            path + " " + selector,
+          );
+        }
+      }
       await page.evaluate(() => document.fonts.ready);
       assert.equal(await page.locator("html.dark").count(), 1);
       assert(
@@ -66,11 +95,11 @@ try {
       if (
         process.argv.includes("--capture") &&
         [1440, 390].includes(width) &&
-        ["home", "games", "detail"].includes(name)
+        ["home", "games", "article"].includes(name)
       ) {
-        mkdirSync("docs/terrain", { recursive: true });
+        mkdirSync("docs/burgundy", { recursive: true });
         await page.screenshot({
-          path: "docs/terrain/" + name + "-" + width + ".jpg",
+          path: "docs/burgundy/" + name + "-" + width + ".jpg",
           quality: 87,
         });
       }
@@ -103,9 +132,52 @@ try {
   await page.locator(".theme:visible").click();
   await page.reload();
   assert.equal(await page.locator("html.dark").count(), 0);
+  await visit("/contact");
+  let release;
+  const pending = new Promise((resolve) => {
+    release = resolve;
+  });
+  await page.route("**/api/contact", async (route) => {
+    await pending;
+    await route.fulfill({ status: 503, json: { ok: false } });
+  });
+  await page.locator("#name").fill("Browser test");
+  await page.locator("#email").fill("test@example.com");
+  await page.locator("#message").fill("Local form state check");
+  await page.getByRole("button", { name: "Send message" }).click();
+  const sending = page.getByRole("button", { name: /Sending/ });
+  await sending.waitFor();
+  assert(await sending.isDisabled());
+  assert.equal(await sending.getAttribute("aria-busy"), "true");
+  release();
+  await page.getByText(/could not be sent/).waitFor();
+  assert.equal(
+    await page.locator("#message").inputValue(),
+    "Local form state check",
+  );
+  assert(await page.getByRole("button", { name: "Send message" }).isEnabled());
+  for (const path of [
+    "/",
+    "/games",
+    "/blog/learning-game-development",
+    "/contact",
+  ]) {
+    await visit(path);
+    const { violations } = await new AxeBuilder({ page })
+      .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
+      .analyze();
+    errors.push(
+      ...violations.map((v) => [
+        path,
+        v.id,
+        v.nodes[0].target,
+        v.nodes[0].failureSummary,
+      ]),
+    );
+  }
   assert.deepEqual(errors, []);
   console.log(
-    "Filters, navigation, keyboard menu and theme persistence passed",
+    "Filters, navigation, keyboard menu, themes, accessibility and contact retry passed",
   );
 } finally {
   await browser.close();

@@ -3,6 +3,8 @@
    optimiser, so a plain img with width/height is the honest element */
 import CopyCode from "./CopyCode";
 import React from "react";
+import { author } from "@/lib/seo/site";
+import Link from "../StaticLink";
 
 import {
   formatDate,
@@ -162,41 +164,24 @@ const BlockView = ({ block, index }: { block: Block; index: number }) => {
  *  preview both use it, so what you preview is what ships */
 const PostView = ({ post }: { post: BlogPost }) => (
   <article className="journal">
-    <header className="rail rise flex flex-col items-center gap-6 pt-10 text-center md:pt-16">
-      <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 mono text-sm text-ink-faint">
-        <span>
-          {post.author || "Prabhat Bhusal"} · {post.category}
-        </span>
-        {post.updated && <span>Updated {formatDate(post.updated)}</span>}
-        {post.date && (
-          <time dateTime={post.date}>{formatDate(post.date, "long")}</time>
+    <header className="rail articleHead">
+      <span className="category">{post.category}</span>
+      <h1>{post.title || "Untitled"}</h1>
+      {post.subtitle && <p className="lead">{post.subtitle}</p>}
+      <div className="byline">
+        {(!post.author || post.author === author.name) && (
+          <img width="44" height="44" src="/gallery/prabhat-400.webp" alt="" />
         )}
-        <span aria-hidden="true">·</span>
-        <span>{readingTime(post)}</span>
+        <div>
+          <strong>{post.author || author.name}</strong>
+          <small>
+            <time dateTime={post.date}>{formatDate(post.date, "long")}</time>
+            {" \u00b7 "}
+            {readingTime(post)}
+            {post.updated && " \u00b7 Updated " + formatDate(post.updated)}
+          </small>
+        </div>
       </div>
-
-      <h1 className="display max-w-4xl text-4xl font-bold leading-[1.05] text-ink sm:text-5xl md:text-6xl">
-        {post.title || "Untitled"}
-      </h1>
-
-      {(post.subtitle || post.excerpt) && (
-        <p className="max-w-2xl text-[17px] leading-relaxed text-ink-soft md:text-xl md:leading-relaxed">
-          {post.subtitle || post.excerpt}
-        </p>
-      )}
-
-      {post.tags.length > 0 && (
-        <ul className="flex flex-wrap justify-center gap-1.5">
-          {post.tags.map((tag) => (
-            <li
-              key={tag}
-              className="chip rounded-full px-2.5 py-1 mono text-sm"
-            >
-              {tag}
-            </li>
-          ))}
-        </ul>
-      )}
     </header>
 
     {post.cover && (
@@ -212,9 +197,9 @@ const PostView = ({ post }: { post: BlogPost }) => (
       </div>
     )}
 
-    <div className="rail pb-16 pt-6 md:pb-24 md:pt-10">
-      {/* measure kept near 70 characters so long reads stay comfortable */}
-      <div className="prose-post mx-auto max-w-[68ch]">
+    <div className="rail articleBody">
+      {/* measure kept close to 65 characters so long reads stay comfortable */}
+      <div className="prose-post mx-auto">
         {post.blocks.filter((b) => b.type === "h2").length >= 3 && (
           <nav className="toc" aria-label="Table of contents">
             <strong>On this page</strong>
@@ -231,6 +216,34 @@ const PostView = ({ post }: { post: BlogPost }) => (
         {post.blocks.map((block, i) => (
           <BlockView index={i} key={i} block={block} />
         ))}
+        {post.tags.length > 0 && (
+          <ul className="topics" aria-label="Topics">
+            {post.tags.map((tag) => (
+              <li key={tag}>{tag}</li>
+            ))}
+          </ul>
+        )}
+        {!post.author || post.author === author.name ? (
+          <aside className="signature" aria-label="About the author">
+            <img
+              src="/gallery/prabhat-400.webp"
+              alt=""
+              width="64"
+              height="64"
+              loading="lazy"
+            />
+            <div>
+              <Link href="/about" rel="author">
+                {author.name}
+              </Link>
+              <small>
+                {author.jobTitle} in {author.location}
+              </small>
+            </div>
+          </aside>
+        ) : (
+          <p>{post.author}</p>
+        )}
       </div>
     </div>
   </article>

@@ -1,4 +1,5 @@
 "use client";
+import { Button } from "./ui/Button";
 import Image from "next/image";
 import { useRef, useState } from "react";
 import { ArrowUpRight, Maximize2 } from "lucide-react";
@@ -56,7 +57,8 @@ export function GameGrid({
         items.some((g) => g.dimension || g.projectType !== "Independent") && (
           <div className="filters" role="group" aria-label="Game category">
             {categories.map((k) => (
-              <button
+              <Button
+                variant="tab"
                 key={k}
                 aria-pressed={active === k}
                 onClick={() => setActive(k)}
@@ -66,7 +68,7 @@ export function GameGrid({
                   : k === "GameDev.tv"
                     ? "Coursework"
                     : k}
-              </button>
+              </Button>
             ))}
             <span className="gameCount mono" role="status">
               {visible.length} games
@@ -115,11 +117,15 @@ export function Screenshots({ images }: { images: GameShot[] }) {
   }
   const controls = images.length > 1 && (
     <div className="modes">
-      <button onClick={() => move(-1)}>Previous</button>
+      <Button variant="tab" onClick={() => move(-1)}>
+        Previous
+      </Button>
       <span aria-live="polite">
         {index + 1} / {images.length}
       </span>
-      <button onClick={() => move(1)}>Next</button>
+      <Button variant="tab" onClick={() => move(1)}>
+        Next
+      </Button>
     </div>
   );
   const preview = (
@@ -154,20 +160,22 @@ export function Screenshots({ images }: { images: GameShot[] }) {
         start.current = null;
       }}
     >
-      <button
+      <Button
+        variant="media"
         className="expandShot"
         onClick={() => dialog.current?.showModal()}
         aria-label={"Enlarge " + current.alt}
       >
         {preview}
         <Maximize2 />
-      </button>
+      </Button>
       {current.caption && <p>{current.caption}</p>}
       {controls}
       {images.length > 1 && (
         <div className="thumbs">
           {images.map((shot, i) => (
-            <button
+            <Button
+              variant="media"
               key={shot.src}
               aria-pressed={index === i}
               onClick={() => setIndex(i)}
@@ -179,14 +187,14 @@ export function Screenshots({ images }: { images: GameShot[] }) {
                 loading="lazy"
                 alt={shot.alt}
               />
-            </button>
+            </Button>
           ))}
         </div>
       )}
       <dialog ref={dialog} aria-label="Fullscreen gameplay">
-        <button className="btn" onClick={() => dialog.current?.close()}>
+        <Button variant="secondary" onClick={() => dialog.current?.close()}>
           Close
-        </button>
+        </Button>
         {preview}
         {controls}
       </dialog>

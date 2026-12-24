@@ -1,4 +1,5 @@
 "use client";
+import { Button } from "./ui/Button";
 
 import { useLayoutEffect, useRef, useState } from "react";
 import Image from "next/image";
@@ -213,9 +214,9 @@ export default function UnityPlayer({
         {phase === "idle" && (
           <>
             {poster && <Image src={poster.src} alt={poster.alt} fill />}
-            <button ref={play} className="btn primary" onClick={start}>
+            <Button variant="launcher" ref={play} onClick={start}>
               <Play size={18} /> Play Now
-            </button>
+            </Button>
           </>
         )}
         {phase === "loading" && (
@@ -229,21 +230,21 @@ export default function UnityPlayer({
         <div className="toolbar">
           {phase === "running" && (
             <>
-              <button className="btn" onClick={fullscreen}>
+              <Button variant="outline" onClick={fullscreen}>
                 <Maximize size={16} /> Fullscreen
-              </button>
-              <button className="btn" onClick={() => stop(true)}>
+              </Button>
+              <Button variant="outline" onClick={() => stop(true)}>
                 <RotateCcw size={16} /> Restart
-              </button>
+              </Button>
             </>
           )}
-          <button
-            className="btn"
-            disabled={phase === "closing"}
+          <Button
+            variant="outline"
+            loading={phase === "closing"}
             onClick={() => stop()}
           >
             <X size={16} /> {phase === "closing" ? "Closing…" : "Exit game"}
-          </button>
+          </Button>
           <small>Esc returns focus to player controls.</small>
         </div>
       )}

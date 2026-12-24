@@ -2,7 +2,7 @@
 
 [prabhatbhusal.com.np](https://www.prabhatbhusal.com.np) presents full-stack software, games and VR, Blender work and geomatics research. Next.js 16 App Router, React 19, TypeScript and Tailwind CSS 4 generate static pages for Cloudflare Pages. A separate Pages Function delivers enquiries through Resend.
 
-[Current screenshots](docs/terrain/) ? [Previous screenshots and QA](docs/final/README.md) · [Unpublished outline backlog](docs/editorial.md) · [Contact delivery setup](CONTACT_SETUP.md)
+[Current screenshots](docs/burgundy/) ? [Previous screenshots and QA](docs/final/README.md) · [Unpublished outline backlog](docs/editorial.md) · [Contact delivery setup](CONTACT_SETUP.md)
 
 ## Development
 
@@ -36,7 +36,7 @@ Run `npm run verify` against the current export to check local assets, canonical
 
 ## Visual system
 
-Edit the root light and dark tokens in `src/app/globals.css`. The font stack uses native Apple system text when available and locally licensed Inter elsewhere. First visits default to dark. The light theme remains available. See `src/app/showcase.css` for the portrait, library, terrain and player styles. The pre-paint script in layout and theme toggle share the theme storage key. Navigation uses native page links for the Cloudflare static export. See the [previous audit](docs/redesign.md) for the historical prefetch issue.
+Edit the root light and dark tokens in `src/app/globals.css`. The font stack uses native Apple system text when available and locally licensed Inter elsewhere. First visits default to dark. The light theme remains available. See `src/app/identity.css` for the layered portrait, controls and reading styles. The portrait mask uses the exact 4:5 crop created by the portrait script. If the photo changes, realign the silhouette in `public/gallery/portrait-mask.svg`. The library and player styles are in `src/app/showcase.css`. The pre-paint script in layout and theme toggle share the theme storage key. Navigation uses native page links for the Cloudflare static export. See the [previous audit](docs/redesign.md) for the historical prefetch issue.
 
 ## Projects and games
 

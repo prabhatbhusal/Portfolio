@@ -1,9 +1,11 @@
 "use client";
+import { Button } from "../ui/Button";
 import { useState } from "react";
 export default function CopyCode({ text }: { text: string }) {
   const [label, set] = useState("Copy code");
   return (
-    <button
+    <Button
+      variant="text"
       type="button"
       aria-live="polite"
       onClick={async () => {
@@ -17,6 +19,6 @@ export default function CopyCode({ text }: { text: string }) {
       }}
     >
       {label}
-    </button>
+    </Button>
   );
 }

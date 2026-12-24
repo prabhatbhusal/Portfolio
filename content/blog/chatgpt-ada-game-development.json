@@ -1,0 +1,52 @@
+{
+  "slug": "chatgpt-ada-game-development",
+  "status": "published",
+  "author": "Prabhat Bhusal",
+  "title": "How I Want to Use ChatGPT Ada for Game Development",
+  "category": "Game Development",
+  "date": "2026-12-24",
+  "excerpt": "Where I’d ask for help with a Unity interaction, what I’d write myself and why I’d use Codex differently on my portfolio.",
+  "tags": [
+    "ChatGPT Ada",
+    "Unity",
+    "Codex"
+  ],
+  "blocks": [
+    {
+      "type": "p",
+      "text": "One thing I’ve been thinking about recently is when I should ask AI for help while learning game development."
+    },
+    {
+      "type": "p",
+      "text": "In web development, I find AI useful for debugging, understanding unfamiliar code and reducing repetitive work. With Unity, some of the work I could hand over to AI is exactly what I’m trying to learn."
+    },
+    {
+      "type": "p",
+      "text": "Say I want to let a player open a door. I’d like to work out how to detect when the player is close enough, show a prompt and respond when they press a key. I’d write the code myself first."
+    },
+    {
+      "type": "p",
+      "text": "If the prompt sometimes stayed on the screen after I walked away, that’s when I’d ask ChatGPT Ada for help. I’d share my code, explain what I expected to happen and ask which part of my logic I should check first."
+    },
+    {
+      "type": "p",
+      "text": "I’d also want to know how to reproduce the problem. Does it happen every time I leave the doorway? What happens if I walk back in before the door finishes opening? Those are questions I’d like to get into the habit of asking myself."
+    },
+    {
+      "type": "p",
+      "text": "I’m more comfortable giving Codex a larger part of the work on my portfolio. Integrating Unity Web builds, writing tests and automating deployment are good examples. I’d like to spend more of my time on gameplay programming, storytelling and environment design."
+    },
+    {
+      "type": "p",
+      "text": "I’m particularly interested in atmospheric and psychological horror games on PC. I keep coming back to the idea of how little you might have to change in a familiar place to make someone uncomfortable."
+    },
+    {
+      "type": "p",
+      "text": "Take that same door. The player has walked past it several times and it’s always been closed. On the way back, it’s slightly open."
+    },
+    {
+      "type": "p",
+      "text": "I could ask for help understanding how to keep track of the door’s state in Unity. Whether the player should hear it open, notice it on the way back or miss it completely is something I want to decide by playing the scene myself."
+    }
+  ]
+}
