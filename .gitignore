@@ -19,6 +19,8 @@
 
 # production
 /build
+/unity-builds/
+/public/unity/
 
 # misc
 .DS_Store

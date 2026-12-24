@@ -5,6 +5,7 @@ import { pageMetadata } from "@/lib/seo/metadata";
 import { breadcrumbSchema, videoGameSchema } from "@/lib/seo/schema";
 import JsonLd from "@/components/seo/JsonLd";
 import { GameCover, Screenshots } from "@/components/Games";
+import UnityPlayer from "@/components/UnityPlayer";
 import { Links } from "@/components/Collection";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -56,11 +57,11 @@ export default async function Detail(props: Props) {
           p.projectType,
           p.dimension,
           p.genre,
-          p.engine,
+          [p.engine, p.unityVersion].filter(Boolean).join(" "),
           p.programmingLanguage,
           ...(p.platforms ?? []),
           p.releaseDate,
-          p.status === "Unconfirmed" ? null : p.status,
+          p.status === "Prototype" ? "Prototype in development" : p.status,
         ]
           .filter(Boolean)
           .join(" · ")}
@@ -69,17 +70,28 @@ export default async function Detail(props: Props) {
       <p className="lead">{p.description}</p>
       <Links
         items={{
+          "Download for Windows": p.windowsUrl,
           Download: p.downloadUrl,
           "itch.io": p.itchUrl,
           Steam: p.steamUrl,
           Source: p.githubUrl,
         }}
       />
-      <GameCover game={p} detail />
+      {p.web ? (
+        <UnityPlayer
+          title={p.title}
+          build={p.web}
+          poster={p.titleImage ?? p.coverImage}
+        />
+      ) : (
+        <GameCover game={p} detail />
+      )}
 
       <div className="story">
         {[
           ["My role", p.role],
+          ["Technical breakdown", p.technicalBreakdown],
+          ["Technologies", p.technologies?.join(", ")],
           ["Technical challenges", p.technicalChallenges],
           ["Lessons learned", p.lessonsLearned],
           ["My improvements", p.personalContributions],
@@ -93,10 +105,34 @@ export default async function Detail(props: Props) {
               </section>
             ),
         )}
+        {!!p.controls?.length && (
+          <section>
+            <h2>Controls</h2>
+            <ul>
+              {p.controls.map(({ input, action }) => (
+                <li key={input}>
+                  <kbd>{input}</kbd> {action}
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
         {p.mechanics?.length ? (
           <section>
             <h2>Mechanics</h2>
             <ul>
+              {!!p.controls?.length && (
+                <section>
+                  <h2>Controls</h2>
+                  <ul>
+                    {p.controls.map(({ input, action }) => (
+                      <li key={input}>
+                        <kbd>{input}</kbd> {action}
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              )}
               {p.mechanics.map((x) => (
                 <li key={x}>{x}</li>
               ))}

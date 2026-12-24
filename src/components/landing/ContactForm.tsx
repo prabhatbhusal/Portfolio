@@ -1,4 +1,5 @@
 "use client";
+import { Button } from "../ui/Button";
 
 import React, { useState } from "react";
 import { ArrowRight } from "lucide-react";
@@ -115,9 +116,11 @@ const ContactForm = () => {
         </div>
 
         <div className="flex flex-wrap items-center gap-4">
-          <button
+          <Button
+            variant="primary"
             type="submit"
-            className="btn-solid group inline-flex h-12 items-center gap-2.5 rounded-full px-6 text-[15px] font-semibold"
+            loading={status === "sending"}
+            className="group"
           >
             {status === "sending" ? "Sending…" : "Send message"}
             <ArrowRight
@@ -125,7 +128,7 @@ const ContactForm = () => {
               strokeWidth={2.5}
               className="transition-transform duration-300 group-hover:translate-x-1"
             />
-          </button>
+          </Button>
 
           <p
             role="status"

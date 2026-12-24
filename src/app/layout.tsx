@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
+import "./showcase.css";
+import "./identity.css";
 import localFont from "next/font/local";
 import Navbar from "@/components/ui/Navbar";
 import Footer from "@/components/ui/Footer";
@@ -22,7 +24,7 @@ const inter = localFont({
   variable: "--inter",
 });
 const themeScript =
-  "try{if(localStorage.getItem('theme')==='dark'){document.documentElement.classList.add('dark');document.querySelector('meta[name=theme-color]')?.setAttribute('content','#111214')}}catch{}";
+  "try{if(localStorage.getItem('theme')==='light'){document.documentElement.classList.remove('dark');document.querySelector('meta[name=theme-color]')?.setAttribute('content','#fafaf8')}}catch{}";
 export const metadata: Metadata = {
   // makes every relative url below (og images, canonicals) resolve absolutely
   metadataBase: new URL(siteUrl),
@@ -96,7 +98,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#fafaf8",
+  themeColor: "#080808",
   colorScheme: "light dark",
   viewportFit: "cover",
 };
@@ -107,7 +109,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" suppressHydrationWarning className={inter.variable}>
+    <html lang="en" suppressHydrationWarning className={inter.variable + " dark"}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>

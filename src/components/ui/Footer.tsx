@@ -9,6 +9,7 @@ import {
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 import { SiSketchfab, SiArtstation } from "react-icons/si";
 import { Reach } from "../Profile";
+import { ButtonLink } from "./Button";
 import Link from "@/components/StaticLink";
 import { author } from "@/lib/seo/site";
 import { resume } from "@/lib/profile";
@@ -34,7 +35,8 @@ export default function Footer() {
                   i
                 ];
                 return (
-                  <a
+                  <ButtonLink
+                    variant="icon"
                     key={label}
                     className="iconLink"
                     href={author.sameAs[i]}
@@ -42,11 +44,12 @@ export default function Footer() {
                     title={label}
                   >
                     <Icon size={22} aria-hidden="true" />
-                  </a>
+                  </ButtonLink>
                 );
               },
             )}
-            <a
+            <ButtonLink
+              variant="icon"
               className="iconLink"
               href={resume}
               download
@@ -54,7 +57,7 @@ export default function Footer() {
               aria-label="Download resume"
             >
               <FileDown size={22} />
-            </a>
+            </ButtonLink>
           </div>
         </div>
         <div className="baseline">
@@ -66,38 +69,42 @@ export default function Footer() {
           </span>
           <span>{author.location}</span>
           <div className="footNav">
-            <Link
+            <ButtonLink
+              variant="icon"
               className="iconLink"
               href="/work"
               aria-label="Work"
               title="Work"
             >
               <BriefcaseBusiness size={19} />
-            </Link>
-            <Link
+            </ButtonLink>
+            <ButtonLink
+              variant="icon"
               className="iconLink"
               href="/gallery"
               aria-label="Gallery"
               title="Gallery"
             >
               <Images size={19} />
-            </Link>
-            <Link
+            </ButtonLink>
+            <ButtonLink
+              variant="icon"
               className="iconLink"
               href="/skills"
               aria-label="Skills"
               title="Skills"
             >
               <CodeXml size={21} />
-            </Link>
-            <a
+            </ButtonLink>
+            <ButtonLink
+              variant="icon"
               className="iconLink"
               href="#top"
               aria-label="Back to top"
               title="Back to top"
             >
               <ArrowUp size={20} />
-            </a>
+            </ButtonLink>
           </div>
         </div>
       </div>

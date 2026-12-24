@@ -4,7 +4,12 @@ import { GameGrid } from "@/components/Games";
 import { getGames, getProjects, getPosts } from "@/lib/content";
 export default async function Home() {
   const featured = (await getGames())
-    .filter((g) => g.featured && (g.coverImage || g.titleImage))
+    .filter(
+      (g) =>
+        g.featured ||
+        (g.projectType === "Independent" && g.status !== "Planned"),
+    )
+    .sort((a, b) => Number(b.featured) - Number(a.featured))
     .slice(0, 3);
   const [projects, posts] = await Promise.all([getProjects(), getPosts()]);
   return (
@@ -23,7 +28,7 @@ export default async function Home() {
           <GameGrid items={featured} />
         </Section>
       )}
-      <Section title="Capabilities" href="/games" label="Explore games">
+      <Section title="Capabilities">
         <Capabilities />
       </Section>
       <Section

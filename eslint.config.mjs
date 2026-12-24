@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     ".wrangler/**",
     "out/**",
     "build/**",
+    "unity-builds/**",
+    "public/unity/**",
     "next-env.d.ts",
   ]),
 ]);

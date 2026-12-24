@@ -1,4 +1,5 @@
 "use client";
+import { Button } from "./ui/Button";
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 const views = { contours: "Contours", mesh: "Wireframe", points: "Points" };
@@ -64,7 +65,8 @@ export default function Terrain() {
       </figcaption>
       <div className="modes" role="group" aria-label="Terrain representation">
         {Object.entries(views).map(([k, label]) => (
-          <button
+          <Button
+            variant="tab"
             key={k}
             onClick={() => {
               interacted.current = true;
@@ -73,7 +75,7 @@ export default function Terrain() {
             aria-pressed={mode === k}
           >
             {label}
-          </button>
+          </Button>
         ))}
       </div>
     </figure>

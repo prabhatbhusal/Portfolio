@@ -1,4 +1,4 @@
-import Link from "@/components/StaticLink";
+import { ButtonLink } from "@/components/ui/Button";
 export default function NotFound() {
   return (
     <main className="rail head missing">
@@ -9,12 +9,12 @@ export default function NotFound() {
         home.
       </p>
       <div className="actions">
-        <Link href="/" className="btn primary">
+        <ButtonLink href="/" variant="primary">
           Return home
-        </Link>
-        <Link className="accent" href="/work">
+        </ButtonLink>
+        <ButtonLink variant="text" className="accent" href="/work">
           Explore work →
-        </Link>
+        </ButtonLink>
       </div>
     </main>
   );

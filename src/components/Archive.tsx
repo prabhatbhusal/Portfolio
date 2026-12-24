@@ -1,4 +1,5 @@
 "use client";
+import { Button } from "./ui/Button";
 import { useState } from "react";
 type Entry = { slug: string; categories: string[]; content: React.ReactNode };
 export default function Archive({ items }: { items: Entry[] }) {
@@ -12,9 +13,14 @@ export default function Archive({ items }: { items: Entry[] }) {
     <div className="rail archive">
       <div className="filters" role="group" aria-label="Filter projects">
         {choices.map((c) => (
-          <button key={c} onClick={() => select(c)} aria-pressed={c === active}>
+          <Button
+            variant="tab"
+            key={c}
+            onClick={() => select(c)}
+            aria-pressed={c === active}
+          >
             {c}
-          </button>
+          </Button>
         ))}
       </div>
       <div className="drawingLabel">

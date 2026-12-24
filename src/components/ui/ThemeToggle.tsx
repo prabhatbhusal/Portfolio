@@ -1,4 +1,5 @@
 "use client";
+import { Button } from "./Button";
 
 import { Moon, Sun } from "lucide-react";
 
@@ -15,7 +16,7 @@ const ThemeToggle = ({ className = "" }: { className?: string }) => {
     root.style.colorScheme = next;
     document
       .querySelector("meta[name=theme-color]")
-      ?.setAttribute("content", next === "dark" ? "#111214" : "#fafaf8");
+      ?.setAttribute("content", next === "dark" ? "#080808" : "#fafaf8");
 
     try {
       localStorage.setItem("theme", next);
@@ -25,7 +26,8 @@ const ThemeToggle = ({ className = "" }: { className?: string }) => {
   }
 
   return (
-    <button
+    <Button
+      variant="icon"
       type="button"
       onClick={toggle}
       aria-label="Toggle colour theme"
@@ -33,7 +35,7 @@ const ThemeToggle = ({ className = "" }: { className?: string }) => {
     >
       <Sun size={18} strokeWidth={2} className="hidden dark:block" />
       <Moon size={18} strokeWidth={2} className="block dark:hidden" />
-    </button>
+    </Button>
   );
 };
 

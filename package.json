@@ -7,7 +7,8 @@
     "dev": "next dev",
     "lint": "eslint",
     "og": "node scripts/generate-og.mjs",
-    "test": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test src/lib/blog/format.test.mjs functions/contact.test.mjs",
+    "test": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test src/lib/blog/format.test.mjs functions/contact.test.mjs scripts/unity.test.mjs",
+    "test:browser": "node scripts/portfolio-browser.mjs && node scripts/player-browser.mjs",
     "preview": "npm run build && wrangler pages dev",
     "deploy": "npm run build && wrangler pages deploy",
     "verify": "node scripts/verify-export.mjs"
@@ -21,13 +22,16 @@
     "react-icons": "^5.6.0"
   },
   "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
     "@tailwindcss/postcss": "^4",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "babel-plugin-react-compiler": "1.0.0",
+    "esbuild": "0.28.2",
     "eslint": "^9",
     "eslint-config-next": "16.2.7",
+    "playwright": "1.63.0",
     "tailwindcss": "^4",
     "typescript": "^5",
     "wrangler": "^4.151.1"

@@ -1,3 +1,4 @@
+import { ButtonLink } from "./ui/Button";
 import Link from "@/components/StaticLink";
 import Image from "next/image";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
@@ -22,9 +23,9 @@ export function Section({
         <div className="heading">
           <h2>{title}</h2>
           {href && (
-            <Link className="accent" href={href}>
+            <ButtonLink variant="text" className="accent" href={href}>
               {label} <ArrowRight size={17} />
-            </Link>
+            </ButtonLink>
           )}
         </div>
         {children}
@@ -77,7 +78,8 @@ export function Links({
     <div className="actions">
       {Object.entries(items).map(([name, url]) =>
         url && /^(https:\/\/|\/(?!\/))/.test(url) ? (
-          <a
+          <ButtonLink
+            variant="text"
             key={name}
             className="accent"
             href={url}
@@ -85,7 +87,7 @@ export function Links({
           >
             {name}
             <ArrowUpRight size={16} />
-          </a>
+          </ButtonLink>
         ) : null,
       )}
     </div>
